@@ -23,18 +23,19 @@ class TokenMetrics(BaseModel):
             return None
         return round(self.original_tokens / self.optimized_tokens, 4)
 
+
 class OptimizationResult(BaseModel):
     """Result of a prompt optimization operation."""
-    
+
     original_prompt: str
     optimized_prompt: str
     strategy: str
     metrics: TokenMetrics
-    
-    transformations: list[str] = Field(default_factory = list)
-    
+
+    transformations: list[str] = Field(default_factory=list)
+
     latency_ms: float = Field(ge=0)
-    
+
     @property
     def was_optimized(self) -> bool:
         return self.original_prompt != self.optimized_prompt

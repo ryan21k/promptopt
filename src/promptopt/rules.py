@@ -11,17 +11,38 @@ FILLER_PATTERNS = (
     r"^please\s+",
 )
 
+
 def contains_sensitive_structure(text: str) -> bool:
     """Detect content that should be preserved conservatively."""
-    markers = ("\n", "\r", "\t", "`", '"', "'", "“", "”", "‘", "’", "{", "}", "<", ">", "[", "]", "\\")
+    markers = (
+        "\n",
+        "\r",
+        "\t",
+        "`",
+        '"',
+        "'",
+        "“",
+        "”",
+        "‘",
+        "’",
+        "{",
+        "}",
+        "<",
+        ">",
+        "[",
+        "]",
+        "\\",
+    )
     return any(marker in text for marker in markers)
+
 
 def normalize_whitespace(text: str) -> str:
     """Remove unnecessary surrounding whitespace."""
     if contains_sensitive_structure(text):
         return text
-    
+
     return text.strip()
+
 
 def remove_filler_phrases(text: str) -> str:
     """Remove recognized introductory filler phrases."""

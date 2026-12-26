@@ -1,14 +1,16 @@
 from abc import ABC, abstractmethod
 from time import perf_counter
-from promptopt.rules import (normalize_whitespace, remove_filler_phrases)
+
+from promptopt.rules import normalize_whitespace, remove_filler_phrases
 from promptopt.schemas import OptimizationResult
-from promptopt.tokenizer import (BaseTokenizer, TiktokenTokenizer)
+from promptopt.tokenizer import BaseTokenizer, TiktokenTokenizer
+
 
 class BaseOptimizer(ABC):
     """Abstract interface for optimization strategies."""
 
     def __init__(self, tokenizer: BaseTokenizer | None = None) -> None:
-        self.tokenizer = (tokenizer if tokenizer is not None else TiktokenTokenizer())
+        self.tokenizer = tokenizer if tokenizer is not None else TiktokenTokenizer()
 
     @abstractmethod
     def optimize(self, prompt: str) -> OptimizationResult:
@@ -26,7 +28,10 @@ class DeterministicOptimizer(BaseOptimizer):
         candidate = prompt
         transformations: list[str] = []
 
-        rules = (("normalize_whitespace", normalize_whitespace), ("remove_filler_phrases", remove_filler_phrases))
+        rules = (
+            ("normalize_whitespace", normalize_whitespace),
+            ("remove_filler_phrases", remove_filler_phrases),
+        )
 
         for rule_name, rule_function in rules:
             updated = rule_function(candidate)
@@ -46,4 +51,11 @@ class DeterministicOptimizer(BaseOptimizer):
 
         latency_ms = (perf_counter() - start_time) * 1000
 
-        return OptimizationResult(original_prompt=prompt, optimized_prompt=candidate, metrics=metrics, strategy="deterministic", transformations=transformations, latency_ms=round(latency_ms, 4))
+        return OptimizationResult(
+            original_prompt=prompt,
+            optimized_prompt=candidate,
+            metrics=metrics,
+            strategy="deterministic",
+            transformations=transformations,
+            latency_ms=round(latency_ms, 4),
+        )
