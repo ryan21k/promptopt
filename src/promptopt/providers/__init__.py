@@ -8,9 +8,11 @@ from promptopt.providers.base import (
     ProviderResponseError,
     ProviderTimeoutError,
 )
+from promptopt.providers.mock import MockLLMProvider
 
 __all__ = [
     "BaseLLMProvider",
+    "MockLLMProvider",
     "ProviderAuthenticationError",
     "ProviderError",
     "ProviderRateLimitError",

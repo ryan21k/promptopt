@@ -1,0 +1,135 @@
+"""LLM-powered prompt optimization engine."""
+
+from time import perf_counter
+
+from pydantic import ValidationError
+
+from promptopt.optimizer import BaseOptimizer
+from promptopt.prompts import OPTIMIZATION_SYSTEM_PROMPT
+from promptopt.providers import BaseLLMProvider, ProviderError
+from promptopt.schemas import LLMOptimizationOutput, LLMResponse, OptimizationResult
+from promptopt.tokenizer import BaseTokenizer
+
+
+class LLMOptimizer(BaseOptimizer):
+    """Optimize prompts using an interchangeable LLM provider."""
+
+    def __init__(
+        self,
+        provider: BaseLLMProvider,
+        tokenizer: BaseTokenizer | None = None,
+        system_prompt: str = OPTIMIZATION_SYSTEM_PROMPT,
+    ) -> None:
+        super().__init__(tokenizer=tokenizer)
+
+        self.provider = provider
+        self.system_prompt = system_prompt
+
+    def _fallback(
+        self,
+        prompt: str,
+        start_time: float,
+        reason: str,
+        response: LLMResponse | None = None,
+    ) -> OptimizationResult:
+        """Return the original prompt after a skipped or failed attempt."""
+
+        metrics = self.tokenizer.compare(prompt, prompt)
+
+        latency_ms = (perf_counter() - start_time) * 1000
+
+        return OptimizationResult(
+            original_prompt=prompt,
+            optimized_prompt=prompt,
+            metrics=metrics,
+            strategy="llm",
+            transformations=[],
+            latency_ms=round(latency_ms, 4),
+            llm_usage=(response.usage if response is not None else None),
+            model=(
+                response.model if response is not None else self.provider.model_name
+            ),
+            provider=(
+                response.provider
+                if response is not None
+                else self.provider.provider_name
+            ),
+            fallback_reason=reason,
+        )
+
+    def optimize(self, prompt: str) -> OptimizationResult:
+        """Optimize a prompt using the configured LLM provider."""
+
+        start_time = perf_counter()
+
+        # Avoid unnecessary provider calls.
+        if not prompt.strip():
+            return self._fallback(
+                prompt=prompt,
+                start_time=start_time,
+                reason="empty_prompt",
+            )
+
+        # Generate an optimization candidate.
+        try:
+            response = self.provider.generate(
+                system_prompt=self.system_prompt,
+                user_prompt=prompt,
+            )
+
+        except ProviderError as error:
+            return self._fallback(
+                prompt=prompt,
+                start_time=start_time,
+                reason=f"provider_error:{type(error).__name__}",
+            )
+
+        # Validate the structured response.
+        try:
+            parsed = LLMOptimizationOutput.model_validate_json(response.content)
+
+        except ValidationError:
+            return self._fallback(
+                prompt=prompt,
+                start_time=start_time,
+                reason="invalid_response",
+                response=response,
+            )
+
+        candidate = parsed.optimized_prompt
+
+        # Reject empty optimization candidates.
+        if not candidate.strip():
+            return self._fallback(
+                prompt=prompt,
+                start_time=start_time,
+                reason="empty_candidate",
+                response=response,
+            )
+
+        # Compare original and optimized token consumption.
+        metrics = self.tokenizer.compare(prompt, candidate)
+
+        # Reject candidates that provide no token savings.
+        if metrics.tokens_saved <= 0:
+            return self._fallback(
+                prompt=prompt,
+                start_time=start_time,
+                reason="no_token_savings",
+                response=response,
+            )
+
+        latency_ms = (perf_counter() - start_time) * 1000
+
+        return OptimizationResult(
+            original_prompt=prompt,
+            optimized_prompt=candidate,
+            metrics=metrics,
+            strategy="llm",
+            transformations=["llm_rewrite"],
+            latency_ms=round(latency_ms, 4),
+            llm_usage=response.usage,
+            model=response.model,
+            provider=response.provider,
+            fallback_reason=None,
+        )
