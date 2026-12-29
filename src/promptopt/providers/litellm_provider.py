@@ -1,5 +1,7 @@
 """LiteLLM adapter for multi-provider prompt optimization."""
 
+from math import isfinite
+
 from promptopt.providers.base import (
     BaseLLMProvider,
     ProviderAuthenticationError,
@@ -115,7 +117,36 @@ class LiteLLMProvider(BaseLLMProvider):
             model=getattr(response, "model", None) or self.model_name,
             provider=self.provider_name,
             usage=usage,
+            finish_reason=getattr(choices[0], "finish_reason", None),
         )
+
+    def _calculate_cost(
+        self,
+        response,
+    ) -> float | None:
+        """Estimate the API cost of a completed request."""
+
+        try:
+            import litellm
+
+            cost = litellm.completion_cost(
+                completion_response=response,
+            )
+
+            if cost is None:
+                return None
+
+            cost = float(cost)
+
+            if not isfinite(cost) or cost < 0:
+                return None
+
+            return cost
+
+        except Exception:  # noqa: BLE001
+            # Cost estimation is best-effort and must not
+            # interrupt an otherwise successful optimization.
+            return None
 
     def generate(
         self,
@@ -151,7 +182,10 @@ class LiteLLMProvider(BaseLLMProvider):
         except litellm.Timeout as error:
             raise ProviderTimeoutError("Provider request timed out.") from error
 
-        except Exception as error:
+        except litellm.APIError as error:
             raise ProviderError("LLM provider request failed.") from error
 
-        return self._parse_response(response)
+        parsed_response = self._parse_response(response)
+        parsed_response.usage.cost_usd = self._calculate_cost(response)
+
+        return parsed_response

@@ -44,7 +44,10 @@ class LLMResponse(BaseModel):
     content: str
     model: str
     provider: str
+
     usage: LLMUsage = Field(default_factory=LLMUsage)
+
+    finish_reason: str | None = None
 
 
 class OptimizationResult(BaseModel):
@@ -67,6 +70,69 @@ class OptimizationResult(BaseModel):
     @property
     def was_optimized(self) -> bool:
         return self.original_prompt != self.optimized_prompt
+
+    @property
+    def gross_tokens_saved(self) -> int:
+        """Return downstream prompt tokens saved."""
+        return self.metrics.tokens_saved
+
+    @property
+    def optimization_overhead_tokens(self) -> int | None:
+        """Return tokens consumed by the optimization model."""
+
+        if self.strategy == "deterministic":
+            return 0
+
+        if self.fallback_reason == "empty_prompt":
+            return 0
+
+        if self.llm_usage is None:
+            return None
+
+        return self.llm_usage.total_tokens
+
+    @property
+    def net_tokens_saved(self) -> int | None:
+        """Estimate aggregate token savings after optimization."""
+
+        overhead = self.optimization_overhead_tokens
+
+        if overhead is None:
+            return None
+
+        return self.gross_tokens_saved - overhead
+
+    @property
+    def net_reduction_percentage(self) -> float | None:
+        """Estimate token reduction including optimization overhead."""
+
+        net_saved = self.net_tokens_saved
+
+        if net_saved is None:
+            return None
+
+        if self.metrics.original_tokens == 0:
+            return 0.0
+
+        return round(
+            net_saved / self.metrics.original_tokens * 100,
+            2,
+        )
+
+    @property
+    def optimization_cost_usd(self) -> float | None:
+        """Return the reported or estimated optimization API cost."""
+
+        if self.strategy == "deterministic":
+            return 0.0
+
+        if self.fallback_reason == "empty_prompt":
+            return 0.0
+
+        if self.llm_usage is None:
+            return None
+
+        return self.llm_usage.cost_usd
 
 
 class LLMOptimizationOutput(BaseModel):

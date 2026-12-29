@@ -84,6 +84,15 @@ class LLMOptimizer(BaseOptimizer):
                 reason=f"provider_error:{type(error).__name__}",
             )
 
+        # Reject incomplete or interrupted generations.
+        if response.finish_reason not in (None, "stop"):
+            return self._fallback(
+                prompt=prompt,
+                start_time=start_time,
+                reason="incomplete_response",
+                response=response,
+            )
+
         # Validate the structured response.
         try:
             parsed = LLMOptimizationOutput.model_validate_json(response.content)

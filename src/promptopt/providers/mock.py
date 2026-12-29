@@ -13,11 +13,13 @@ class MockLLMProvider(BaseLLMProvider):
         model: str = "mock-model",
         usage: LLMUsage | None = None,
         error: ProviderError | None = None,
+        finish_reason: str | None = "stop",
     ) -> None:
         self._response_content = response_content
         self._model = model
         self._usage = usage if usage is not None else LLMUsage()
         self._error = error
+        self._finish_reason = finish_reason
 
         self.call_count = 0
         self.last_system_prompt: str | None = None
@@ -49,4 +51,5 @@ class MockLLMProvider(BaseLLMProvider):
             model=self.model_name,
             provider=self.provider_name,
             usage=self._usage.model_copy(deep=True),
+            finish_reason=self._finish_reason,
         )
