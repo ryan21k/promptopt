@@ -313,3 +313,17 @@ def test_litellm_unexpected_error(provider):
         pytest.raises(TypeError),
     ):
         provider.generate("System", "User")
+
+
+def test_optional_temperature():
+    provider = LiteLLMProvider(
+        model="gemini/test-model",
+        temperature=None,
+    )
+
+    request = provider._build_request(
+        "System",
+        "User",
+    )
+
+    assert "temperature" not in request

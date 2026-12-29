@@ -21,7 +21,7 @@ class LiteLLMProvider(BaseLLMProvider):
         model: str,
         api_key: str | None = None,
         api_base: str | None = None,
-        temperature: float = 0.0,
+        temperature: float | None = 0.0,
         max_tokens: int = 4096,
         timeout: float = 30.0,
     ) -> None:
@@ -73,11 +73,13 @@ class LiteLLMProvider(BaseLLMProvider):
                     "content": user_prompt,
                 },
             ],
-            "temperature": self._temperature,
             "max_tokens": self._max_tokens,
             "timeout": self._timeout,
             "num_retries": 0,
         }
+
+        if self._temperature is not None:
+            request["temperature"] = self._temperature
 
         if self._api_key is not None:
             request["api_key"] = self._api_key
