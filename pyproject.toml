@@ -25,6 +25,11 @@ dev = [
     "ruff",
 ]
 
+llm = [
+    "litellm>=1.0",
+    "python-dotenv>=1.0",
+]
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
