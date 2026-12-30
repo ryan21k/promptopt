@@ -1,0 +1,170 @@
+import pytest
+from pydantic import ValidationError
+
+from promptopt.schemas import (
+    ValidationDecision,
+    ValidationIssue,
+    ValidationResult,
+    ValidationSeverity,
+)
+
+
+def make_issue(
+    severity: ValidationSeverity,
+) -> ValidationIssue:
+    return ValidationIssue(
+        validator="test_validator",
+        code="test_issue",
+        message="Test validation issue.",
+        severity=severity,
+    )
+
+
+def test_validation_issue():
+    issue = ValidationIssue(
+        validator="numerical",
+        code="missing_number",
+        message="A numerical requirement was removed.",
+        severity=ValidationSeverity.ERROR,
+        original_value="5",
+        candidate_value=None,
+    )
+
+    assert issue.validator == "numerical"
+    assert issue.code == "missing_number"
+    assert issue.severity == ValidationSeverity.ERROR
+    assert issue.original_value == "5"
+    assert issue.candidate_value is None
+
+
+def test_validation_accept():
+    result = ValidationResult(
+        validators_run=["test_validator"],
+    )
+
+    assert result.decision == ValidationDecision.ACCEPT
+    assert result.is_valid is True
+
+
+def test_validation_reject():
+    result = ValidationResult(
+        issues=[make_issue(ValidationSeverity.ERROR)],
+        validators_run=["test_validator"],
+    )
+
+    assert result.decision == ValidationDecision.REJECT
+    assert result.is_valid is False
+
+
+def test_validation_uncertain():
+    result = ValidationResult(
+        issues=[make_issue(ValidationSeverity.WARNING)],
+        validators_run=["test_validator"],
+    )
+
+    assert result.decision == ValidationDecision.UNCERTAIN
+    assert result.is_valid is False
+
+
+def test_info_does_not_block_validation():
+    result = ValidationResult(
+        issues=[make_issue(ValidationSeverity.INFO)],
+        validators_run=["test_validator"],
+    )
+
+    assert result.decision == ValidationDecision.ACCEPT
+    assert result.is_valid is True
+
+
+def test_error_takes_priority():
+    result = ValidationResult(
+        issues=[
+            make_issue(ValidationSeverity.INFO),
+            make_issue(ValidationSeverity.WARNING),
+            make_issue(ValidationSeverity.ERROR),
+        ],
+        validators_run=["test_validator"],
+    )
+
+    assert result.decision == ValidationDecision.REJECT
+
+
+def test_issue_counts():
+    result = ValidationResult(
+        issues=[
+            make_issue(ValidationSeverity.ERROR),
+            make_issue(ValidationSeverity.ERROR),
+            make_issue(ValidationSeverity.WARNING),
+            make_issue(ValidationSeverity.INFO),
+        ],
+        validators_run=["test_validator"],
+    )
+
+    assert result.error_count == 2
+    assert result.warning_count == 1
+    assert result.info_count == 1
+
+
+def test_default_validation_result():
+    result = ValidationResult()
+
+    assert result.issues == []
+    assert result.validators_run == []
+    assert result.similarity_score is None
+    assert result.latency_ms == 0.0
+    assert result.decision == ValidationDecision.UNCERTAIN
+    assert result.is_valid is False
+
+
+def test_validation_result_isolation():
+    first = ValidationResult()
+    second = ValidationResult()
+
+    first.issues.append(make_issue(ValidationSeverity.ERROR))
+    first.validators_run.append("test_validator")
+
+    assert second.issues == []
+    assert second.validators_run == []
+
+
+@pytest.mark.parametrize("score", [0.0, 0.5, 1.0])
+def test_valid_similarity_score(score):
+    result = ValidationResult(
+        similarity_score=score,
+    )
+
+    assert result.similarity_score == score
+
+
+@pytest.mark.parametrize("score", [-0.1, 1.1])
+def test_invalid_similarity_score(score):
+    with pytest.raises(ValidationError):
+        ValidationResult(similarity_score=score)
+
+
+def test_invalid_validation_latency():
+    with pytest.raises(ValidationError):
+        ValidationResult(latency_ms=-1.0)
+
+
+def test_invalid_severity():
+    with pytest.raises(ValidationError):
+        ValidationIssue(
+            validator="test_validator",
+            code="test_issue",
+            message="Test issue.",
+            severity="invalid",
+        )
+
+
+def test_dynamic_validation_decision():
+    result = ValidationResult(
+        validators_run=["test_validator"],
+    )
+
+    assert result.is_valid is True
+
+    result.issues.append(make_issue(ValidationSeverity.ERROR))
+
+    assert result.decision == ValidationDecision.REJECT
+    assert result.is_valid is False

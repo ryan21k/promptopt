@@ -1,3 +1,5 @@
+from enum import Enum
+
 from pydantic import BaseModel, ConfigDict, Field
 
 
@@ -140,3 +142,83 @@ class LLMOptimizationOutput(BaseModel):
 
     model_config = ConfigDict(extra="forbid", strict=True)
     optimized_prompt: str
+
+
+class ValidationSeverity(str, Enum):
+    """Severity of an intent validation issue."""
+
+    INFO = "info"
+    WARNING = "warning"
+    ERROR = "error"
+
+
+class ValidationDecision(str, Enum):
+    """Overall decision produced by intent validation."""
+
+    ACCEPT = "accept"
+    REJECT = "reject"
+    UNCERTAIN = "uncertain"
+
+
+class ValidationIssue(BaseModel):
+    """An individual issue detected during validation."""
+
+    validator: str
+    code: str
+    message: str
+    severity: ValidationSeverity
+
+    original_value: str | None = None
+    candidate_value: str | None = None
+
+
+class ValidationResult(BaseModel):
+    """Result of validating an optimized prompt."""
+
+    issues: list[ValidationIssue] = Field(default_factory=list)
+
+    similarity_score: float | None = Field(
+        default=None,
+        ge=0.0,
+        le=1.0,
+    )
+
+    validators_run: list[str] = Field(default_factory=list)
+
+    latency_ms: float = Field(default=0.0, ge=0.0)
+
+    @property
+    def error_count(self) -> int:
+        """Return the number of validation errors."""
+        return sum(issue.severity == ValidationSeverity.ERROR for issue in self.issues)
+
+    @property
+    def warning_count(self) -> int:
+        """Return the number of validation warnings."""
+        return sum(
+            issue.severity == ValidationSeverity.WARNING for issue in self.issues
+        )
+
+    @property
+    def info_count(self) -> int:
+        """Return the number of informational issues."""
+        return sum(issue.severity == ValidationSeverity.INFO for issue in self.issues)
+
+    @property
+    def decision(self) -> ValidationDecision:
+        """Determine the overall validation decision."""
+        if self.error_count > 0:
+            return ValidationDecision.REJECT
+
+        if self.warning_count > 0:
+            return ValidationDecision.UNCERTAIN
+
+        if not self.validators_run:
+            return ValidationDecision.UNCERTAIN
+
+        return ValidationDecision.ACCEPT
+
+    @property
+    def is_valid(self) -> bool:
+        """Return whether the candidate passes validation."""
+        return self.decision == ValidationDecision.ACCEPT

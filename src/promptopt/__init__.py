@@ -8,6 +8,10 @@ from promptopt.schemas import (
     LLMUsage,
     OptimizationResult,
     TokenMetrics,
+    ValidationDecision,
+    ValidationIssue,
+    ValidationResult,
+    ValidationSeverity,
 )
 from promptopt.tokenizer import BaseTokenizer, TiktokenTokenizer
 
@@ -24,4 +28,8 @@ __all__ = [
     "OptimizationResult",
     "TiktokenTokenizer",
     "TokenMetrics",
+    "ValidationDecision",
+    "ValidationIssue",
+    "ValidationResult",
+    "ValidationSeverity",
 ]
