@@ -11,6 +11,7 @@ from promptopt.schemas import (
 )
 from promptopt.validators import (
     BaseValidator,
+    ConstraintValidator,
     LiteralValidator,
     NumericalValidator,
 )
@@ -783,5 +784,338 @@ def test_numerical_validation_metadata():
     )
 
     assert result.validators_run == ["numerical"]
+    assert result.latency_ms >= 0.0
+    assert result.similarity_score is None
+
+
+def test_constraint_validator_name():
+    assert ConstraintValidator().name == "constraint"
+
+
+def test_constraint_validator_inheritance():
+    assert isinstance(
+        ConstraintValidator(),
+        BaseValidator,
+    )
+
+
+@pytest.mark.parametrize(
+    ("phrase", "expected"),
+    [
+        ("do not", "prohibition"),
+        ("don't", "prohibition"),
+        ("must not", "prohibition"),
+        ("mustn't", "prohibition"),
+        ("not", "negation"),
+        ("never", "absolute_prohibition"),
+        ("cannot", "inability"),
+        ("can't", "inability"),
+        ("should not", "negative_recommendation"),
+        ("no", "negative_quantity"),
+        ("only", "exclusivity"),
+        ("exclusively", "exclusivity"),
+        ("must", "obligation"),
+        ("have to", "obligation"),
+        ("required to", "obligation"),
+        ("may", "permission"),
+        ("optional", "optionality"),
+        ("should", "recommendation"),
+        ("at least", "lower_bound"),
+        ("no fewer than", "lower_bound"),
+        ("at most", "upper_bound"),
+        ("no more than", "upper_bound"),
+        ("greater than", "strict_lower_bound"),
+        ("less than", "strict_upper_bound"),
+        ("exactly", "exactness"),
+        ("without", "exclusion"),
+        ("exclude", "exclude"),
+        ("except", "exception"),
+        ("if", "conditional"),
+        ("unless", "negative_conditional"),
+        ("otherwise", "alternative"),
+        ("include", "inclusion"),
+        ("always", "universal_requirement"),
+        ("preferably", "preference"),
+    ],
+)
+def test_extract_constraint(phrase, expected):
+    validator = ConstraintValidator()
+
+    assert validator.extract_constraints(phrase) == [expected]
+
+
+def test_extract_multiple_constraints():
+    validator = ConstraintValidator()
+
+    prompt = (
+        "You must provide at least 5 examples, "
+        "only use Python, and never use external libraries."
+    )
+
+    assert validator.extract_constraints(prompt) == [
+        "obligation",
+        "lower_bound",
+        "exclusivity",
+        "absolute_prohibition",
+    ]
+
+
+def test_constraint_safe_compression():
+    validator = ConstraintValidator()
+
+    result = validator.validate(
+        "Could you please return only JSON?",
+        "Return only JSON?",
+    )
+
+    assert result.is_valid is True
+    assert result.issues == []
+
+
+@pytest.mark.parametrize(
+    ("original", "candidate"),
+    [
+        (
+            "Do not use external libraries.",
+            "Use external libraries.",
+        ),
+        (
+            "Return only JSON.",
+            "Return JSON.",
+        ),
+        (
+            "Never modify files.",
+            "Modify files.",
+        ),
+        (
+            "Solve without recursion.",
+            "Solve using recursion.",
+        ),
+        (
+            "Always validate inputs.",
+            "Validate inputs.",
+        ),
+        (
+            "Provide exactly 5 examples.",
+            "Provide 5 examples.",
+        ),
+        (
+            "Include citations.",
+            "Provide a response.",
+        ),
+        (
+            "Use Python if available.",
+            "Use Python.",
+        ),
+    ],
+)
+def test_removed_constraint(original, candidate):
+    validator = ConstraintValidator()
+
+    result = validator.validate(original, candidate)
+
+    assert result.decision == ValidationDecision.REJECT
+    assert result.error_count == 1
+    assert result.issues[0].code == "missing_constraint"
+
+
+@pytest.mark.parametrize(
+    ("original", "candidate"),
+    [
+        (
+            "Provide at least 5 examples.",
+            "Provide at most 5 examples.",
+        ),
+        (
+            "You must include citations.",
+            "You should include citations.",
+        ),
+        (
+            "You may use Python.",
+            "You must use Python.",
+        ),
+        (
+            "Use less than 10 GB.",
+            "Use at most 10 GB.",
+        ),
+        (
+            "Use greater than 5.",
+            "Use at least 5.",
+        ),
+        (
+            "Use Python unless unavailable.",
+            "Use Python if unavailable.",
+        ),
+        (
+            "You should validate inputs.",
+            "You should not validate inputs.",
+        ),
+        (
+            "You must not use recursion.",
+            "You must use recursion.",
+        ),
+    ],
+)
+def test_modified_constraint(original, candidate):
+    validator = ConstraintValidator()
+
+    result = validator.validate(original, candidate)
+
+    assert result.decision == ValidationDecision.REJECT
+    assert result.error_count == 2
+
+    assert {issue.code for issue in result.issues} == {
+        "missing_constraint",
+        "added_constraint",
+    }
+
+
+@pytest.mark.parametrize(
+    ("original", "candidate"),
+    [
+        (
+            "Do not use recursion.",
+            "Don't use recursion.",
+        ),
+        (
+            "Return exclusively JSON.",
+            "Return only JSON.",
+        ),
+        (
+            "Provide no fewer than 5 examples.",
+            "Provide at least 5 examples.",
+        ),
+        (
+            "Use no more than 8 GB.",
+            "Use at most 8 GB.",
+        ),
+        (
+            "You have to validate inputs.",
+            "You must validate inputs.",
+        ),
+        (
+            "Do not use recursion.",
+            "Don’t use recursion.",
+        ),
+    ],
+)
+def test_equivalent_constraints(original, candidate):
+    validator = ConstraintValidator()
+
+    result = validator.validate(original, candidate)
+
+    assert result.is_valid is True
+    assert result.issues == []
+
+
+def test_added_constraint():
+    validator = ConstraintValidator()
+
+    result = validator.validate(
+        "Return JSON.",
+        "Return only JSON.",
+    )
+
+    assert result.decision == ValidationDecision.REJECT
+    assert result.error_count == 1
+    assert result.issues[0].code == "added_constraint"
+
+
+def test_removed_duplicate_constraint():
+    validator = ConstraintValidator()
+
+    result = validator.validate(
+        "Never modify files and never expose credentials.",
+        "Never modify files and expose credentials.",
+    )
+
+    assert result.decision == ValidationDecision.REJECT
+    assert result.error_count == 1
+    assert result.issues[0].code == "missing_constraint"
+
+
+def test_added_duplicate_constraint():
+    validator = ConstraintValidator()
+
+    result = validator.validate(
+        "Never modify files and expose credentials.",
+        "Never modify files and never expose credentials.",
+    )
+
+    assert result.decision == ValidationDecision.REJECT
+    assert result.error_count == 1
+    assert result.issues[0].code == "added_constraint"
+
+
+def test_constraint_order_changed():
+    validator = ConstraintValidator()
+
+    result = validator.validate(
+        "Always validate inputs and never expose credentials.",
+        "Never expose credentials and always validate inputs.",
+    )
+
+    assert result.decision == ValidationDecision.UNCERTAIN
+    assert result.warning_count == 1
+    assert result.issues[0].code == "constraint_order_changed"
+
+
+def test_constraint_word_boundaries():
+    validator = ConstraintValidator()
+
+    assert validator.extract_constraints("notification notebook mayonnaise") == []
+
+
+def test_constraint_case_insensitivity():
+    validator = ConstraintValidator()
+
+    assert validator.extract_constraints("DO NOT use recursion.") == ["prohibition"]
+
+
+def test_constraint_longest_phrase_matching():
+    validator = ConstraintValidator()
+
+    assert validator.extract_constraints("You must not use recursion.") == [
+        "prohibition"
+    ]
+
+
+def test_constraint_whitespace_normalization():
+    validator = ConstraintValidator()
+
+    assert validator.extract_constraints("Provide at   least 5 examples.") == [
+        "lower_bound"
+    ]
+
+
+def test_no_constraints():
+    validator = ConstraintValidator()
+
+    result = validator.validate(
+        "Please explain binary search.",
+        "Explain binary search.",
+    )
+
+    assert result.is_valid is True
+
+
+def test_constraint_empty_prompts():
+    validator = ConstraintValidator()
+
+    result = validator.validate("", "")
+
+    assert result.is_valid is True
+    assert result.issues == []
+
+
+def test_constraint_validation_metadata():
+    validator = ConstraintValidator()
+
+    result = validator.validate(
+        "Return only JSON.",
+        "Return only JSON.",
+    )
+
+    assert result.validators_run == ["constraint"]
     assert result.latency_ms >= 0.0
     assert result.similarity_score is None
