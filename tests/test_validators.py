@@ -9,7 +9,10 @@ from promptopt.schemas import (
     ValidationResult,
     ValidationSeverity,
 )
-from promptopt.validators import BaseValidator
+from promptopt.validators import (
+    BaseValidator,
+    LiteralValidator,
+)
 
 
 def make_issue(
@@ -320,3 +323,238 @@ def test_build_result_issue_isolation():
 
     assert result.error_count == 1
     assert result.decision == ValidationDecision.REJECT
+
+
+def test_literal_validator_name():
+    validator = LiteralValidator()
+
+    assert validator.name == "literal"
+
+
+def test_literal_validator_inheritance():
+    assert isinstance(LiteralValidator(), BaseValidator)
+
+
+@pytest.mark.parametrize(
+    "literal",
+    [
+        "`print(10)`",
+        "```python\nprint(10)\n```",
+        '"Hello World"',
+        "'Hello World'",
+        "“Hello World”",
+        "https://example.com/api",
+        r"C:\Users\config.json",
+        "/etc/config.json",
+        "settings.json",
+        '{"value": 10}',
+        "[1, 2, 3]",
+    ],
+)
+def test_extract_protected_literal(literal):
+    validator = LiteralValidator()
+
+    assert validator.extract_literals(f"Explain {literal}") == [literal]
+
+
+def test_extract_multiple_literals():
+    validator = LiteralValidator()
+
+    prompt = (
+        "Read config.json, visit https://example.com, "
+        'and explain `print(10)` using "Hello World".'
+    )
+
+    assert validator.extract_literals(prompt) == [
+        "config.json",
+        "https://example.com",
+        "`print(10)`",
+        '"Hello World"',
+    ]
+
+
+def test_literal_safe_compression():
+    validator = LiteralValidator()
+
+    result = validator.validate(
+        "Could you please explain `print(10)`?",
+        "Explain `print(10)`?",
+    )
+
+    assert result.is_valid is True
+    assert result.issues == []
+
+
+@pytest.mark.parametrize(
+    ("original", "candidate"),
+    [
+        ("Explain `print(10)`.", "Explain `print(20)`."),
+        ("Read config.json.", "Read settings.json."),
+        ('Return "Hello World".', 'Return "Hello".'),
+        (
+            "Visit https://example.com.",
+            "Visit https://example.org.",
+        ),
+        (
+            r"Open C:\Users\config.json",
+            r"Open C:\Users\settings.json",
+        ),
+        (
+            "Read /etc/config.json.",
+            "Read /etc/settings.json.",
+        ),
+        (
+            'Process {"value": 10}',
+            'Process {"value": 20}',
+        ),
+        (
+            "Process [1, 2, 3]",
+            "Process [1, 2]",
+        ),
+        (
+            "```python\nprint(10)\n```",
+            "```python\nprint(20)\n```",
+        ),
+    ],
+)
+def test_modified_literal(original, candidate):
+    validator = LiteralValidator()
+
+    result = validator.validate(original, candidate)
+
+    assert result.decision == ValidationDecision.REJECT
+    assert result.error_count == 2
+
+    assert {issue.code for issue in result.issues} == {
+        "missing_literal",
+        "added_literal",
+    }
+
+
+def test_removed_literal():
+    validator = LiteralValidator()
+
+    result = validator.validate(
+        "Summarize https://example.com.",
+        "Summarize the website.",
+    )
+
+    assert result.decision == ValidationDecision.REJECT
+    assert result.error_count == 1
+    assert result.issues[0].code == "missing_literal"
+
+
+def test_added_literal():
+    validator = LiteralValidator()
+
+    result = validator.validate(
+        "Explain the function.",
+        "Explain `calculate_total()`.",
+    )
+
+    assert result.decision == ValidationDecision.REJECT
+    assert result.error_count == 1
+    assert result.issues[0].code == "added_literal"
+
+
+def test_removed_duplicate_literal():
+    validator = LiteralValidator()
+
+    result = validator.validate(
+        "Compare config.json with config.json.",
+        "Explain config.json.",
+    )
+
+    assert result.decision == ValidationDecision.REJECT
+    assert result.issues[0].code == "missing_literal"
+
+
+def test_added_duplicate_literal():
+    validator = LiteralValidator()
+
+    result = validator.validate(
+        "Read config.json.",
+        "Compare config.json with config.json.",
+    )
+
+    assert result.decision == ValidationDecision.REJECT
+    assert result.issues[0].code == "added_literal"
+
+
+def test_literal_order_changed():
+    validator = LiteralValidator()
+
+    result = validator.validate(
+        'Copy "A" to "B".',
+        'Copy "B" to "A".',
+    )
+
+    assert result.decision == ValidationDecision.UNCERTAIN
+    assert result.warning_count == 1
+    assert result.issues[0].code == "literal_order_changed"
+
+
+def test_literal_case_sensitive_comparison():
+    validator = LiteralValidator()
+
+    result = validator.validate(
+        "Read config.json.",
+        "Read Config.json.",
+    )
+
+    assert result.decision == ValidationDecision.REJECT
+
+
+def test_no_protected_literals():
+    validator = LiteralValidator()
+
+    result = validator.validate(
+        "Please explain binary search.",
+        "Explain binary search.",
+    )
+
+    assert result.is_valid is True
+
+
+def test_literal_empty_prompts():
+    validator = LiteralValidator()
+
+    result = validator.validate("", "")
+
+    assert result.is_valid is True
+    assert result.issues == []
+
+
+def test_literal_validation_metadata():
+    validator = LiteralValidator()
+
+    result = validator.validate(
+        "Read config.json.",
+        "Read config.json.",
+    )
+
+    assert result.validators_run == ["literal"]
+    assert result.latency_ms >= 0.0
+    assert result.similarity_score is None
+
+
+def test_contractions_are_not_quoted_literals():
+    validator = LiteralValidator()
+
+    assert validator.extract_literals("Don't change what isn't necessary.") == []
+
+
+def test_code_block_preserved_as_single_literal():
+    validator = LiteralValidator()
+
+    code = '```python\nprint("Hello")\n```'
+
+    assert validator.extract_literals(code) == [code]
+
+
+def test_url_trailing_punctuation():
+    validator = LiteralValidator()
+
+    assert validator.extract_literals("Visit https://example.com.") == [
+        "https://example.com"
+    ]
