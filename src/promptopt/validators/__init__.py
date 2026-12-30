@@ -2,8 +2,10 @@
 
 from promptopt.validators.base import BaseValidator
 from promptopt.validators.literals import LiteralValidator
+from promptopt.validators.numerical import NumericalValidator
 
 __all__ = [
     "BaseValidator",
     "LiteralValidator",
+    "NumericalValidator",
 ]

@@ -12,6 +12,7 @@ from promptopt.schemas import (
 from promptopt.validators import (
     BaseValidator,
     LiteralValidator,
+    NumericalValidator,
 )
 
 
@@ -558,3 +559,229 @@ def test_url_trailing_punctuation():
     assert validator.extract_literals("Visit https://example.com.") == [
         "https://example.com"
     ]
+
+
+def test_numerical_validator_name():
+    assert NumericalValidator().name == "numerical"
+
+
+def test_numerical_validator_inheritance():
+    assert isinstance(NumericalValidator(), BaseValidator)
+
+
+@pytest.mark.parametrize(
+    ("expression", "expected"),
+    [
+        ("5", "5"),
+        ("-10", "-10"),
+        ("+25", "+25"),
+        ("3.14", "3.14"),
+        ("1,000", "1000"),
+        ("1,000,000", "1000000"),
+        ("95%", "95%"),
+        ("12.5 %", "12.5%"),
+        ("$100", "$100"),
+        ("€50", "€50"),
+        ("£25", "£25"),
+        ("1e-5", "1e-5"),
+        ("2.5e+3", "2.5e+3"),
+        ("3.11.2", "3.11.2"),
+        ("v2.0", "v2.0"),
+        ("500 ms", "500ms"),
+        ("10 GB", "10GB"),
+        ("25 kg", "25kg"),
+        ("1/2", "1/2"),
+        ("3/4", "3/4"),
+        ("5-10", "5-10"),
+        ("20–30", "20–30"),
+    ],
+)
+def test_extract_numerical_expression(
+    expression,
+    expected,
+):
+    validator = NumericalValidator()
+
+    assert validator.extract_numbers(f"Use {expression}.") == [expected]
+
+
+def test_extract_multiple_numbers():
+    validator = NumericalValidator()
+
+    prompt = (
+        "Use Python 3.11.2, process 1,000 records, "
+        "achieve 95% accuracy, use 8 GB, "
+        "and maintain a threshold of 1e-5."
+    )
+
+    assert validator.extract_numbers(prompt) == [
+        "3.11.2",
+        "1000",
+        "95%",
+        "8GB",
+        "1e-5",
+    ]
+
+
+def test_numerical_safe_compression():
+    validator = NumericalValidator()
+
+    result = validator.validate(
+        "Could you please provide 5 examples?",
+        "Provide 5 examples?",
+    )
+
+    assert result.is_valid is True
+    assert result.issues == []
+
+
+@pytest.mark.parametrize(
+    ("original", "candidate"),
+    [
+        ("Provide 5 examples.", "Provide 3 examples."),
+        ("Maintain 95% accuracy.", "Maintain 90% accuracy."),
+        ("Use Python 3.11.", "Use Python 3.12."),
+        ("Use Python 3.10.", "Use Python 3.1."),
+        ("Set temperature to -10.", "Set temperature to 10."),
+        ("Use 500 ms.", "Use 500 seconds."),
+        ("Allocate 8 GB.", "Allocate 8 MB."),
+        ("Budget $100.", "Budget $50."),
+        ("Budget $100.", "Budget €100."),
+        ("Use 1e-5.", "Use 1e-3."),
+        ("Use version 3.11.2.", "Use version 3.11.3."),
+        ("Use 1/2.", "Use 1/3."),
+        ("Use 5-10 items.", "Use 5-20 items."),
+    ],
+)
+def test_modified_numerical_requirement(
+    original,
+    candidate,
+):
+    validator = NumericalValidator()
+
+    result = validator.validate(original, candidate)
+
+    assert result.decision == ValidationDecision.REJECT
+    assert result.error_count == 2
+
+    assert {issue.code for issue in result.issues} == {
+        "missing_number",
+        "added_number",
+    }
+
+
+def test_removed_number():
+    validator = NumericalValidator()
+
+    result = validator.validate(
+        "Provide 5 examples.",
+        "Provide examples.",
+    )
+
+    assert result.decision == ValidationDecision.REJECT
+    assert result.error_count == 1
+    assert result.issues[0].code == "missing_number"
+
+
+def test_added_number():
+    validator = NumericalValidator()
+
+    result = validator.validate(
+        "Provide examples.",
+        "Provide 5 examples.",
+    )
+
+    assert result.decision == ValidationDecision.REJECT
+    assert result.error_count == 1
+    assert result.issues[0].code == "added_number"
+
+
+def test_removed_duplicate_number():
+    validator = NumericalValidator()
+
+    result = validator.validate(
+        "Use 5 inputs and 5 outputs.",
+        "Use 5 inputs.",
+    )
+
+    assert result.decision == ValidationDecision.REJECT
+    assert result.issues[0].code == "missing_number"
+
+
+def test_added_duplicate_number():
+    validator = NumericalValidator()
+
+    result = validator.validate(
+        "Use 5 inputs.",
+        "Use 5 inputs and 5 outputs.",
+    )
+
+    assert result.decision == ValidationDecision.REJECT
+    assert result.issues[0].code == "added_number"
+
+
+def test_number_order_changed():
+    validator = NumericalValidator()
+
+    result = validator.validate(
+        "Set minimum to 5 and maximum to 10.",
+        "Set minimum to 10 and maximum to 5.",
+    )
+
+    assert result.decision == ValidationDecision.UNCERTAIN
+    assert result.warning_count == 1
+    assert result.issues[0].code == "number_order_changed"
+
+
+@pytest.mark.parametrize(
+    ("original", "candidate"),
+    [
+        ("Process 1,000 records.", "Process 1000 records."),
+        ("Maintain 95 % accuracy.", "Maintain 95% accuracy."),
+        ("Use 500 ms.", "Use 500ms."),
+        ("Allocate 8 GB.", "Allocate 8GB."),
+        ("Budget $ 100.", "Budget $100."),
+    ],
+)
+def test_numerical_format_normalization(
+    original,
+    candidate,
+):
+    validator = NumericalValidator()
+
+    result = validator.validate(original, candidate)
+
+    assert result.is_valid is True
+
+
+def test_no_numerical_requirements():
+    validator = NumericalValidator()
+
+    result = validator.validate(
+        "Please explain binary search.",
+        "Explain binary search.",
+    )
+
+    assert result.is_valid is True
+
+
+def test_numerical_empty_prompts():
+    validator = NumericalValidator()
+
+    result = validator.validate("", "")
+
+    assert result.is_valid is True
+    assert result.issues == []
+
+
+def test_numerical_validation_metadata():
+    validator = NumericalValidator()
+
+    result = validator.validate(
+        "Provide 5 examples.",
+        "Provide 5 examples.",
+    )
+
+    assert result.validators_run == ["numerical"]
+    assert result.latency_ms >= 0.0
+    assert result.similarity_score is None
