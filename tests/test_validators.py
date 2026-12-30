@@ -1,3 +1,5 @@
+from time import perf_counter
+
 import pytest
 from pydantic import ValidationError
 
@@ -7,6 +9,7 @@ from promptopt.schemas import (
     ValidationResult,
     ValidationSeverity,
 )
+from promptopt.validators import BaseValidator
 
 
 def make_issue(
@@ -168,3 +171,152 @@ def test_dynamic_validation_decision():
 
     assert result.decision == ValidationDecision.REJECT
     assert result.is_valid is False
+
+
+class DummyValidator(BaseValidator):
+    """Concrete validator used for interface testing."""
+
+    @property
+    def name(self) -> str:
+        return "dummy"
+
+    def validate(
+        self,
+        original_prompt: str,
+        candidate_prompt: str,
+    ) -> ValidationResult:
+        start_time = perf_counter()
+        issues = []
+
+        if original_prompt != candidate_prompt:
+            issues.append(
+                ValidationIssue(
+                    validator=self.name,
+                    code="prompt_changed",
+                    message="The prompt was changed.",
+                    severity=ValidationSeverity.WARNING,
+                    original_value=original_prompt,
+                    candidate_value=candidate_prompt,
+                )
+            )
+
+        return self._build_result(
+            start_time=start_time,
+            issues=issues,
+        )
+
+
+def test_abstract_validator():
+    with pytest.raises(TypeError):
+        BaseValidator()
+
+
+def test_validator_inheritance():
+    validator = DummyValidator()
+
+    assert isinstance(validator, BaseValidator)
+
+
+def test_validator_name():
+    validator = DummyValidator()
+
+    assert validator.name == "dummy"
+
+
+def test_validator_accept():
+    validator = DummyValidator()
+
+    result = validator.validate(
+        "Explain recursion.",
+        "Explain recursion.",
+    )
+
+    assert isinstance(result, ValidationResult)
+    assert result.is_valid is True
+    assert result.decision == ValidationDecision.ACCEPT
+    assert result.issues == []
+
+
+def test_validator_uncertain():
+    validator = DummyValidator()
+
+    result = validator.validate(
+        "Explain recursion.",
+        "Explain iteration.",
+    )
+
+    assert result.is_valid is False
+    assert result.decision == ValidationDecision.UNCERTAIN
+    assert result.warning_count == 1
+
+
+def test_validator_metadata():
+    validator = DummyValidator()
+
+    result = validator.validate(
+        "Explain recursion.",
+        "Explain recursion.",
+    )
+
+    assert result.validators_run == ["dummy"]
+    assert result.latency_ms >= 0.0
+    assert result.similarity_score is None
+
+
+def test_validator_issue_details():
+    validator = DummyValidator()
+
+    result = validator.validate(
+        "Explain recursion.",
+        "Explain iteration.",
+    )
+
+    issue = result.issues[0]
+
+    assert issue.validator == "dummy"
+    assert issue.code == "prompt_changed"
+    assert issue.severity == ValidationSeverity.WARNING
+    assert issue.original_value == "Explain recursion."
+    assert issue.candidate_value == "Explain iteration."
+
+
+def test_build_result_defaults():
+    validator = DummyValidator()
+
+    result = validator._build_result(
+        start_time=perf_counter(),
+    )
+
+    assert result.issues == []
+    assert result.similarity_score is None
+    assert result.validators_run == ["dummy"]
+    assert result.is_valid is True
+
+
+def test_build_result_similarity():
+    validator = DummyValidator()
+
+    result = validator._build_result(
+        start_time=perf_counter(),
+        similarity_score=0.85,
+    )
+
+    assert result.similarity_score == 0.85
+
+
+def test_build_result_issue_isolation():
+    validator = DummyValidator()
+
+    issues = [
+        make_issue(ValidationSeverity.ERROR),
+    ]
+
+    result = validator._build_result(
+        start_time=perf_counter(),
+        issues=issues,
+    )
+
+    issues.clear()
+
+    assert result.error_count == 1
+    assert result.decision == ValidationDecision.REJECT
