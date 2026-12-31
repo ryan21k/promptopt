@@ -4,10 +4,12 @@ from promptopt.validators.base import BaseValidator
 from promptopt.validators.constraints import ConstraintValidator
 from promptopt.validators.literals import LiteralValidator
 from promptopt.validators.numerical import NumericalValidator
+from promptopt.validators.technical import TechnicalValidator
 
 __all__ = [
     "BaseValidator",
     "ConstraintValidator",
     "LiteralValidator",
     "NumericalValidator",
+    "TechnicalValidator",
 ]

@@ -14,6 +14,7 @@ from promptopt.validators import (
     ConstraintValidator,
     LiteralValidator,
     NumericalValidator,
+    TechnicalValidator,
 )
 
 
@@ -1117,5 +1118,299 @@ def test_constraint_validation_metadata():
     )
 
     assert result.validators_run == ["constraint"]
+    assert result.latency_ms >= 0.0
+    assert result.similarity_score is None
+
+
+def test_technical_validator_name():
+    assert TechnicalValidator().name == "technical"
+
+
+def test_technical_validator_inheritance():
+    assert isinstance(TechnicalValidator(), BaseValidator)
+
+
+@pytest.mark.parametrize(
+    ("term", "expected"),
+    [
+        ("Python", "python"),
+        ("Java", "java"),
+        ("JavaScript", "javascript"),
+        ("JS", "javascript"),
+        ("TypeScript", "typescript"),
+        ("TS", "typescript"),
+        ("C++", "c++"),
+        ("C#", "c#"),
+        ("React.js", "react"),
+        ("Next.js", "next.js"),
+        ("Node.js", "node.js"),
+        ("FastAPI", "fastapi"),
+        ("PostgreSQL", "postgresql"),
+        ("Postgres", "postgresql"),
+        ("MongoDB", "mongodb"),
+        ("integers", "integer"),
+        ("strings", "string"),
+        ("linked list", "linked list"),
+        ("binary search tree", "binary search tree"),
+        ("binary search", "binary search"),
+        ("BFS", "breadth-first search"),
+        ("DFS", "depth-first search"),
+        ("random forest", "random forest"),
+        ("linear regression", "linear regression"),
+        ("logistic regression", "logistic regression"),
+        ("RAG", "rag"),
+        ("retrieval-augmented generation", "rag"),
+        ("JSON", "json"),
+        ("CSV", "csv"),
+        ("Markdown", "markdown"),
+        ("Docker", "docker"),
+        ("K8s", "kubernetes"),
+        ("IPv4", "ipv4"),
+        ("IPv6", "ipv6"),
+        ("RBAC", "rbac"),
+        ("multithreading", "multithreading"),
+        ("multiprocessing", "multiprocessing"),
+        ("unit tests", "unit testing"),
+        ("pytest", "pytest"),
+        ("scikit-learn", "scikit-learn"),
+    ],
+)
+def test_extract_technical_term(term, expected):
+    validator = TechnicalValidator()
+
+    assert validator.extract_terms(term) == [expected]
+
+
+def test_extract_multiple_technical_terms():
+    validator = TechnicalValidator()
+
+    prompt = (
+        "Build a REST API using Python, FastAPI, "
+        "PostgreSQL, and pgvector for RAG. "
+        "Return JSON."
+    )
+
+    assert validator.extract_terms(prompt) == [
+        "rest api",
+        "python",
+        "fastapi",
+        "postgresql",
+        "pgvector",
+        "rag",
+        "json",
+    ]
+
+
+def test_technical_safe_compression():
+    validator = TechnicalValidator()
+
+    result = validator.validate(
+        "Could you please implement binary search in Python?",
+        "Implement binary search in Python?",
+    )
+
+    assert result.is_valid is True
+    assert result.issues == []
+
+
+@pytest.mark.parametrize(
+    ("original", "candidate"),
+    [
+        ("Use Python.", "Use Java."),
+        ("Use JavaScript.", "Use TypeScript."),
+        ("Use C++.", "Use C#."),
+        ("Build with FastAPI.", "Build with Flask."),
+        ("Use PostgreSQL.", "Use MySQL."),
+        ("Return JSON.", "Return CSV."),
+        ("Use integers.", "Use strings."),
+        ("Use binary search.", "Use linear search."),
+        ("Use merge sort.", "Use quick sort."),
+        ("Use random forest.", "Use decision tree."),
+        ("Use linear regression.", "Use logistic regression."),
+        ("Use authentication.", "Use authorization."),
+        ("Use encryption.", "Use hashing."),
+        ("Use multithreading.", "Use multiprocessing."),
+        ("Use IPv4.", "Use IPv6."),
+        ("Use HTTP.", "Use HTTPS."),
+        ("Write unit tests.", "Write integration tests."),
+        ("Use a classifier.", "Use a regressor."),
+    ],
+)
+def test_modified_technical_requirement(original, candidate):
+    validator = TechnicalValidator()
+
+    result = validator.validate(original, candidate)
+
+    assert result.decision == ValidationDecision.REJECT
+    assert result.error_count == 2
+
+    assert {issue.code for issue in result.issues} == {
+        "missing_technical_term",
+        "added_technical_term",
+    }
+
+
+@pytest.mark.parametrize(
+    ("original", "candidate"),
+    [
+        ("Use PostgreSQL.", "Use Postgres."),
+        ("Use JavaScript.", "Use JS."),
+        ("Use TypeScript.", "Use TS."),
+        ("Use React.js.", "Use React."),
+        ("Use Node.js.", "Use NodeJS."),
+        ("Use Kubernetes.", "Use K8s."),
+        (
+            "Use retrieval-augmented generation.",
+            "Use RAG.",
+        ),
+        (
+            "Use breadth-first search.",
+            "Use BFS.",
+        ),
+    ],
+)
+def test_equivalent_technical_terms(original, candidate):
+    validator = TechnicalValidator()
+
+    result = validator.validate(original, candidate)
+
+    assert result.is_valid is True
+    assert result.issues == []
+
+
+def test_removed_technical_term():
+    validator = TechnicalValidator()
+
+    result = validator.validate(
+        "Implement binary search in Python.",
+        "Implement binary search.",
+    )
+
+    assert result.decision == ValidationDecision.REJECT
+    assert result.error_count == 1
+    assert result.issues[0].code == "missing_technical_term"
+    assert result.issues[0].original_value == "python"
+
+
+def test_added_technical_term():
+    validator = TechnicalValidator()
+
+    result = validator.validate(
+        "Implement binary search.",
+        "Implement binary search in Python.",
+    )
+
+    assert result.decision == ValidationDecision.REJECT
+    assert result.error_count == 1
+    assert result.issues[0].code == "added_technical_term"
+    assert result.issues[0].candidate_value == "python"
+
+
+def test_removed_duplicate_technical_term():
+    validator = TechnicalValidator()
+
+    result = validator.validate(
+        "Read JSON and return JSON.",
+        "Read and return JSON.",
+    )
+
+    assert result.decision == ValidationDecision.REJECT
+    assert result.error_count == 1
+
+
+def test_added_duplicate_technical_term():
+    validator = TechnicalValidator()
+
+    result = validator.validate(
+        "Read and return JSON.",
+        "Read JSON and return JSON.",
+    )
+
+    assert result.decision == ValidationDecision.REJECT
+    assert result.error_count == 1
+
+
+def test_technical_term_order_changed():
+    validator = TechnicalValidator()
+
+    result = validator.validate(
+        "Convert Python code to Java.",
+        "Convert Java code to Python.",
+    )
+
+    assert result.decision == ValidationDecision.UNCERTAIN
+    assert result.warning_count == 1
+    assert result.issues[0].code == "technical_term_order_changed"
+
+
+def test_technical_longest_phrase_matching():
+    validator = TechnicalValidator()
+
+    assert validator.extract_terms("Use a binary search tree.") == [
+        "binary search tree"
+    ]
+
+
+def test_technical_word_boundaries():
+    validator = TechnicalValidator()
+
+    assert validator.extract_terms("javascripted pythonic javafoo") == []
+
+
+def test_technical_special_characters():
+    validator = TechnicalValidator()
+
+    assert validator.extract_terms("Use C++, C#, and Node.js.") == [
+        "c++",
+        "c#",
+        "node.js",
+    ]
+
+
+def test_technical_case_insensitivity():
+    validator = TechnicalValidator()
+
+    assert validator.extract_terms("PYTHON fastapi POSTGRESQL") == [
+        "python",
+        "fastapi",
+        "postgresql",
+    ]
+
+
+def test_technical_whitespace_normalization():
+    validator = TechnicalValidator()
+
+    assert validator.extract_terms("Use binary   search.") == ["binary search"]
+
+
+def test_no_technical_terms():
+    validator = TechnicalValidator()
+
+    result = validator.validate(
+        "Please explain the weather.",
+        "Explain the weather.",
+    )
+
+    assert result.is_valid is True
+
+
+def test_technical_empty_prompts():
+    validator = TechnicalValidator()
+
+    result = validator.validate("", "")
+
+    assert result.is_valid is True
+    assert result.issues == []
+
+
+def test_technical_validation_metadata():
+    validator = TechnicalValidator()
+
+    result = validator.validate(
+        "Use Python.",
+        "Use Python.",
+    )
+
+    assert result.validators_run == ["technical"]
     assert result.latency_ms >= 0.0
     assert result.similarity_score is None
