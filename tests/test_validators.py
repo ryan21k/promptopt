@@ -11,6 +11,7 @@ from promptopt.schemas import (
 )
 from promptopt.validators import (
     BaseValidator,
+    CompositeValidator,
     ConstraintValidator,
     LiteralValidator,
     NumericalValidator,
@@ -1704,3 +1705,399 @@ def test_similarity_reject_threshold_boundary():
     result = validator.validate("Python", "Java")
 
     assert result.decision == ValidationDecision.UNCERTAIN
+
+
+class FailingValidator(BaseValidator):
+    """Validator that simulates an execution failure."""
+
+    @property
+    def name(self) -> str:
+        return "failing"
+
+    def validate(
+        self,
+        original_prompt: str,
+        candidate_prompt: str,
+    ) -> ValidationResult:
+        raise RuntimeError("Simulated validator failure.")
+
+
+class IncompleteValidator(BaseValidator):
+    """Validator that returns no validation evidence."""
+
+    @property
+    def name(self) -> str:
+        return "incomplete"
+
+    def validate(
+        self,
+        original_prompt: str,
+        candidate_prompt: str,
+    ) -> ValidationResult:
+        return ValidationResult()
+
+
+class InvalidResultValidator(BaseValidator):
+    """Validator that violates the result contract."""
+
+    @property
+    def name(self) -> str:
+        return "invalid_result"
+
+    def validate(
+        self,
+        original_prompt: str,
+        candidate_prompt: str,
+    ) -> ValidationResult:
+        return None  # type: ignore[return-value]
+
+
+def test_composite_validator_name():
+    assert CompositeValidator().name == "composite"
+
+
+def test_composite_validator_inheritance():
+    assert isinstance(
+        CompositeValidator(),
+        BaseValidator,
+    )
+
+
+def test_composite_default_validators():
+    validator = CompositeValidator()
+
+    assert [item.name for item in validator.validators] == [
+        "literal",
+        "numerical",
+        "constraint",
+        "technical",
+        "similarity",
+    ]
+
+
+def test_composite_custom_validators():
+    validator = CompositeValidator(
+        validators=[
+            LiteralValidator(),
+            NumericalValidator(),
+        ]
+    )
+
+    assert [item.name for item in validator.validators] == ["literal", "numerical"]
+
+
+def test_composite_duplicate_validators():
+    with pytest.raises(ValueError):
+        CompositeValidator(
+            validators=[
+                LiteralValidator(),
+                LiteralValidator(),
+            ]
+        )
+
+
+def test_composite_invalid_validator():
+    with pytest.raises(TypeError):
+        CompositeValidator(validators=[object()])
+
+
+def test_composite_configuration_isolation():
+    validators = [LiteralValidator()]
+
+    composite = CompositeValidator(validators=validators)
+
+    validators.append(NumericalValidator())
+
+    assert len(composite.validators) == 1
+
+
+def test_composite_safe_compression():
+    result = CompositeValidator().validate(
+        "Could you please explain binary search.",
+        "Explain binary search.",
+    )
+
+    assert result.decision == ValidationDecision.ACCEPT
+    assert result.is_valid is True
+    assert result.issues == []
+    assert result.similarity_score == pytest.approx(1.0)
+
+
+@pytest.mark.parametrize(
+    ("original", "candidate", "validator_name"),
+    [
+        (
+            "Read config.json.",
+            "Read settings.json.",
+            "literal",
+        ),
+        (
+            "Provide 5 examples.",
+            "Provide 3 examples.",
+            "numerical",
+        ),
+        (
+            "Do not use recursion.",
+            "Use recursion.",
+            "constraint",
+        ),
+        (
+            "Write a Python function.",
+            "Write a Java function.",
+            "technical",
+        ),
+        (
+            "Explain photosynthesis.",
+            "Describe basketball.",
+            "similarity",
+        ),
+    ],
+)
+def test_composite_individual_rejections(
+    original,
+    candidate,
+    validator_name,
+):
+    result = CompositeValidator().validate(
+        original,
+        candidate,
+    )
+
+    assert result.decision == ValidationDecision.REJECT
+
+    assert any(
+        issue.validator == validator_name and issue.severity == ValidationSeverity.ERROR
+        for issue in result.issues
+    )
+
+
+def test_composite_multiple_violations():
+    result = CompositeValidator().validate(
+        'Write a Python function using "config.json". '
+        "Do not use recursion. Provide 5 examples.",
+        'Write a Java function using "settings.json". '
+        "Use recursion. Provide 3 examples.",
+    )
+
+    detected_validators = {
+        issue.validator
+        for issue in result.issues
+        if issue.severity == ValidationSeverity.ERROR
+    }
+
+    assert result.decision == ValidationDecision.REJECT
+
+    assert {
+        "literal",
+        "numerical",
+        "constraint",
+        "technical",
+    }.issubset(detected_validators)
+
+
+def test_composite_uncertain():
+    result = CompositeValidator().validate(
+        "Explain recursion clearly.",
+        "Explain recursion.",
+    )
+
+    assert result.decision == ValidationDecision.UNCERTAIN
+    assert result.warning_count >= 1
+    assert result.error_count == 0
+
+
+def test_composite_error_overrides_warning():
+    validator = CompositeValidator(
+        validators=[
+            NumericalValidator(),
+            DummyValidator(),
+        ]
+    )
+
+    result = validator.validate(
+        "Provide 5 examples.",
+        "Provide 3 examples.",
+    )
+
+    assert result.error_count > 0
+    assert result.warning_count > 0
+    assert result.decision == ValidationDecision.REJECT
+
+
+def test_composite_runs_all_validators():
+    result = CompositeValidator().validate(
+        "Read config.json.",
+        "Read settings.json.",
+    )
+
+    assert result.validators_run == [
+        "literal",
+        "numerical",
+        "constraint",
+        "technical",
+        "similarity",
+    ]
+
+
+def test_composite_similarity_propagation():
+    original = "Explain recursion clearly."
+    candidate = "Explain recursion."
+
+    expected = SimilarityValidator().validate(
+        original,
+        candidate,
+    )
+
+    result = CompositeValidator().validate(
+        original,
+        candidate,
+    )
+
+    assert result.similarity_score == pytest.approx(expected.similarity_score)
+
+
+def test_composite_without_similarity():
+    validator = CompositeValidator(validators=[LiteralValidator()])
+
+    result = validator.validate(
+        "Please read config.json.",
+        "Read config.json.",
+    )
+
+    assert result.is_valid is True
+    assert result.similarity_score is None
+
+
+def test_composite_empty_configuration():
+    validator = CompositeValidator(validators=[])
+
+    result = validator.validate(
+        "Explain recursion.",
+        "Explain recursion.",
+    )
+
+    assert result.decision == ValidationDecision.UNCERTAIN
+    assert result.validators_run == []
+    assert result.issues[0].code == "no_validators_configured"
+
+
+def test_composite_validator_failure():
+    validator = CompositeValidator(validators=[FailingValidator()])
+
+    result = validator.validate(
+        "Explain recursion.",
+        "Explain recursion.",
+    )
+
+    assert result.decision == ValidationDecision.UNCERTAIN
+    assert result.warning_count == 1
+    assert result.issues[0].code == "validator_execution_failed"
+
+
+def test_composite_continues_after_failure():
+    validator = CompositeValidator(
+        validators=[
+            FailingValidator(),
+            LiteralValidator(),
+        ]
+    )
+
+    result = validator.validate(
+        "Please read config.json.",
+        "Read config.json.",
+    )
+
+    assert result.decision == ValidationDecision.UNCERTAIN
+    assert result.validators_run == ["literal"]
+
+
+def test_composite_failure_with_rejection():
+    validator = CompositeValidator(
+        validators=[
+            FailingValidator(),
+            NumericalValidator(),
+        ]
+    )
+
+    result = validator.validate(
+        "Provide 5 examples.",
+        "Provide 3 examples.",
+    )
+
+    assert result.decision == ValidationDecision.REJECT
+    assert result.error_count > 0
+    assert result.warning_count > 0
+
+
+def test_composite_incomplete_validation():
+    validator = CompositeValidator(
+        validators=[
+            IncompleteValidator(),
+            LiteralValidator(),
+        ]
+    )
+
+    result = validator.validate(
+        "Please read config.json.",
+        "Read config.json.",
+    )
+
+    assert result.decision == ValidationDecision.UNCERTAIN
+
+    assert any(issue.code == "incomplete_validation" for issue in result.issues)
+
+
+def test_composite_invalid_result():
+    validator = CompositeValidator(validators=[InvalidResultValidator()])
+
+    result = validator.validate(
+        "Explain recursion.",
+        "Explain recursion.",
+    )
+
+    assert result.decision == ValidationDecision.UNCERTAIN
+    assert result.issues[0].code == "validator_execution_failed"
+
+
+def test_composite_empty_prompts():
+    result = CompositeValidator().validate("", "")
+
+    assert result.is_valid is True
+    assert result.similarity_score == 1.0
+
+
+def test_composite_empty_candidate():
+    result = CompositeValidator().validate(
+        "Explain recursion.",
+        "",
+    )
+
+    assert result.decision == ValidationDecision.REJECT
+
+
+def test_composite_metadata():
+    result = CompositeValidator().validate(
+        "Explain recursion.",
+        "Explain recursion.",
+    )
+
+    assert result.latency_ms >= 0.0
+    assert len(result.validators_run) == 5
+
+
+def test_composite_result_isolation():
+    validator = CompositeValidator()
+
+    first = validator.validate(
+        "Provide 5 examples.",
+        "Provide 3 examples.",
+    )
+
+    second = validator.validate(
+        "Explain recursion.",
+        "Explain recursion.",
+    )
+
+    assert first.decision == ValidationDecision.REJECT
+    assert second.decision == ValidationDecision.ACCEPT
+    assert second.issues == []
