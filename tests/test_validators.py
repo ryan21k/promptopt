@@ -14,6 +14,7 @@ from promptopt.validators import (
     ConstraintValidator,
     LiteralValidator,
     NumericalValidator,
+    SimilarityValidator,
     TechnicalValidator,
 )
 
@@ -1414,3 +1415,292 @@ def test_technical_validation_metadata():
     assert result.validators_run == ["technical"]
     assert result.latency_ms >= 0.0
     assert result.similarity_score is None
+
+
+def test_similarity_validator_name():
+    assert SimilarityValidator().name == "similarity"
+
+
+def test_similarity_validator_inheritance():
+    assert isinstance(SimilarityValidator(), BaseValidator)
+
+
+def test_similarity_default_thresholds():
+    validator = SimilarityValidator()
+
+    assert validator.accept_threshold == 0.80
+    assert validator.reject_threshold == 0.50
+
+
+def test_similarity_custom_thresholds():
+    validator = SimilarityValidator(
+        accept_threshold=0.95,
+        reject_threshold=0.60,
+    )
+
+    assert validator.accept_threshold == 0.95
+    assert validator.reject_threshold == 0.60
+
+
+@pytest.mark.parametrize(
+    ("accept", "reject"),
+    [
+        (1.1, 0.5),
+        (0.8, -0.1),
+        (0.5, 0.8),
+        (0.5, 0.5),
+        (float("nan"), 0.5),
+        (0.8, float("inf")),
+    ],
+)
+def test_invalid_similarity_thresholds(accept, reject):
+    with pytest.raises(ValueError):
+        SimilarityValidator(
+            accept_threshold=accept,
+            reject_threshold=reject,
+        )
+
+
+def test_similarity_tokenization():
+    validator = SimilarityValidator()
+
+    assert validator.tokenize("Could you please explain binary search.") == [
+        "explain",
+        "binary",
+        "search",
+    ]
+
+
+def test_similarity_preserve_negation():
+    validator = SimilarityValidator()
+
+    assert validator.tokenize("Never use recursion without validation.") == [
+        "never",
+        "use",
+        "recursion",
+        "without",
+        "validation",
+    ]
+
+
+def test_similarity_case_normalization():
+    validator = SimilarityValidator()
+
+    assert validator.tokenize("PYTHON Python python") == ["python", "python", "python"]
+
+
+def test_similarity_unicode():
+    validator = SimilarityValidator()
+
+    assert validator.tokenize("Explain café.") == ["explain", "café"]
+
+
+@pytest.mark.parametrize(
+    ("original", "candidate", "expected"),
+    [
+        (["a", "b"], ["a", "b"], 1.0),
+        (["a", "b"], ["c", "d"], 0.0),
+        (["a", "b", "c"], ["a", "b"], 2 / 3),
+        ([], [], 1.0),
+        (["a"], [], 0.0),
+        ([], ["a"], 0.0),
+        (["a", "a"], ["a"], 1.0),
+    ],
+)
+def test_jaccard_similarity(original, candidate, expected):
+    assert SimilarityValidator.jaccard_similarity(original, candidate) == pytest.approx(
+        expected
+    )
+
+
+@pytest.mark.parametrize(
+    ("original", "candidate", "expected"),
+    [
+        (["a", "b"], ["a", "b"], 1.0),
+        (["a", "b"], ["c", "d"], 0.0),
+        (["a", "b", "c"], ["a", "b"], (2 / 3) ** 0.5),
+        ([], [], 1.0),
+        (["a"], [], 0.0),
+        ([], ["a"], 0.0),
+        (["a", "a", "b"], ["a", "b"], 3 / (10**0.5)),
+    ],
+)
+def test_cosine_similarity(original, candidate, expected):
+    assert SimilarityValidator.cosine_similarity(original, candidate) == pytest.approx(
+        expected
+    )
+
+
+@pytest.mark.parametrize(
+    ("original", "candidate", "expected"),
+    [
+        (["a", "b"], ["a", "b"], 1.0),
+        (["a", "b"], ["c", "d"], 0.0),
+        (["a", "b", "c"], ["a", "b"], 2 / 3),
+        (["a", "a"], ["a"], 0.5),
+        (["a"], ["a", "b"], 1.0),
+        ([], [], 1.0),
+        (["a"], [], 0.0),
+        ([], ["a"], 0.0),
+    ],
+)
+def test_word_coverage(original, candidate, expected):
+    assert SimilarityValidator.word_coverage(original, candidate) == pytest.approx(
+        expected
+    )
+
+
+def test_combined_similarity():
+    validator = SimilarityValidator()
+
+    expected = 0.20 * (2 / 3) + 0.30 * ((2 / 3) ** 0.5) + 0.50 * (2 / 3)
+
+    assert validator.calculate_similarity(
+        "Python function integer",
+        "Python function",
+    ) == pytest.approx(expected)
+
+
+def test_similarity_safe_compression():
+    validator = SimilarityValidator()
+
+    result = validator.validate(
+        "Could you please explain binary search.",
+        "Explain binary search.",
+    )
+
+    assert result.decision == ValidationDecision.ACCEPT
+    assert result.similarity_score == pytest.approx(1.0)
+    assert result.issues == []
+
+
+def test_similarity_reject():
+    validator = SimilarityValidator()
+
+    result = validator.validate(
+        "Explain photosynthesis.",
+        "Describe basketball.",
+    )
+
+    assert result.decision == ValidationDecision.REJECT
+    assert result.similarity_score == 0.0
+    assert result.error_count == 1
+    assert result.issues[0].code == "low_lexical_similarity"
+
+
+def test_similarity_uncertain():
+    validator = SimilarityValidator()
+
+    result = validator.validate(
+        "Python function integer",
+        "Python function",
+    )
+
+    assert result.decision == ValidationDecision.UNCERTAIN
+    assert result.warning_count == 1
+    assert result.issues[0].code == "uncertain_lexical_similarity"
+
+
+def test_similarity_custom_threshold_decision():
+    validator = SimilarityValidator(
+        accept_threshold=0.95,
+        reject_threshold=0.60,
+    )
+
+    result = validator.validate(
+        "Explain binary search time and space complexity.",
+        "Explain binary search time complexity.",
+    )
+
+    assert result.decision == ValidationDecision.UNCERTAIN
+
+
+def test_similarity_identical_prompts():
+    validator = SimilarityValidator()
+
+    result = validator.validate(
+        "Explain machine learning.",
+        "Explain machine learning.",
+    )
+
+    assert result.is_valid is True
+    assert result.similarity_score == pytest.approx(1.0)
+
+
+def test_similarity_empty_prompts():
+    validator = SimilarityValidator()
+
+    result = validator.validate("", "")
+
+    assert result.is_valid is True
+    assert result.similarity_score == 1.0
+
+
+def test_similarity_empty_candidate():
+    validator = SimilarityValidator()
+
+    result = validator.validate("Explain recursion.", "")
+
+    assert result.decision == ValidationDecision.REJECT
+    assert result.issues[0].code == "empty_similarity_candidate"
+
+
+def test_similarity_empty_original():
+    validator = SimilarityValidator()
+
+    result = validator.validate("", "Explain recursion.")
+
+    assert result.decision == ValidationDecision.REJECT
+
+
+def test_similarity_stop_words_only():
+    validator = SimilarityValidator()
+
+    result = validator.validate("Please", "Could you")
+
+    assert result.decision == ValidationDecision.UNCERTAIN
+    assert result.issues[0].code == "insufficient_lexical_evidence"
+
+
+def test_similarity_stop_words_empty_candidate():
+    validator = SimilarityValidator()
+
+    result = validator.validate("Please", "")
+
+    assert result.decision == ValidationDecision.REJECT
+
+
+def test_similarity_metadata():
+    validator = SimilarityValidator()
+
+    result = validator.validate(
+        "Explain recursion.",
+        "Explain recursion.",
+    )
+
+    assert result.validators_run == ["similarity"]
+    assert result.latency_ms >= 0.0
+    assert result.similarity_score is not None
+    assert 0.0 <= result.similarity_score <= 1.0
+
+
+def test_similarity_accept_threshold_boundary():
+    validator = SimilarityValidator(
+        accept_threshold=1.0,
+        reject_threshold=0.5,
+    )
+
+    result = validator.validate("Python", "Python")
+
+    assert result.decision == ValidationDecision.ACCEPT
+
+
+def test_similarity_reject_threshold_boundary():
+    validator = SimilarityValidator(
+        accept_threshold=0.8,
+        reject_threshold=0.0,
+    )
+
+    result = validator.validate("Python", "Java")
+
+    assert result.decision == ValidationDecision.UNCERTAIN
