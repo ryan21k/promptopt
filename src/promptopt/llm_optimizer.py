@@ -7,8 +7,14 @@ from pydantic import ValidationError
 from promptopt.optimizer import BaseOptimizer
 from promptopt.prompts import OPTIMIZATION_SYSTEM_PROMPT
 from promptopt.providers import BaseLLMProvider, ProviderError
-from promptopt.schemas import LLMOptimizationOutput, LLMResponse, OptimizationResult
+from promptopt.schemas import (
+    LLMOptimizationOutput,
+    LLMResponse,
+    OptimizationResult,
+    ValidationResult,
+)
 from promptopt.tokenizer import BaseTokenizer
+from promptopt.validators import BaseValidator
 
 
 class LLMOptimizer(BaseOptimizer):
@@ -19,8 +25,12 @@ class LLMOptimizer(BaseOptimizer):
         provider: BaseLLMProvider,
         tokenizer: BaseTokenizer | None = None,
         system_prompt: str = OPTIMIZATION_SYSTEM_PROMPT,
+        validator: BaseValidator | None = None,
     ) -> None:
-        super().__init__(tokenizer=tokenizer)
+        super().__init__(
+            tokenizer=tokenizer,
+            validator=validator,
+        )
 
         self.provider = provider
         self.system_prompt = system_prompt
@@ -31,10 +41,12 @@ class LLMOptimizer(BaseOptimizer):
         start_time: float,
         reason: str,
         response: LLMResponse | None = None,
+        validation: ValidationResult | None = None,
     ) -> OptimizationResult:
-        """Return the original prompt after a skipped or failed attempt."""
-
-        metrics = self.tokenizer.compare(prompt, prompt)
+        metrics = self.tokenizer.compare(
+            prompt,
+            prompt,
+        )
 
         latency_ms = (perf_counter() - start_time) * 1000
 
@@ -55,6 +67,7 @@ class LLMOptimizer(BaseOptimizer):
                 else self.provider.provider_name
             ),
             fallback_reason=reason,
+            validation=validation,
         )
 
     def optimize(self, prompt: str) -> OptimizationResult:
@@ -128,6 +141,20 @@ class LLMOptimizer(BaseOptimizer):
                 response=response,
             )
 
+        validation = self._validate_candidate(
+            prompt,
+            candidate,
+        )
+
+        if not validation.is_valid:
+            return self._fallback(
+                prompt=prompt,
+                start_time=start_time,
+                reason=(f"validation_{validation.decision.value}"),
+                response=response,
+                validation=validation,
+            )
+
         latency_ms = (perf_counter() - start_time) * 1000
 
         return OptimizationResult(
@@ -141,4 +168,5 @@ class LLMOptimizer(BaseOptimizer):
             model=response.model,
             provider=response.provider,
             fallback_reason=None,
+            validation=validation,
         )

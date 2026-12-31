@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from enum import Enum
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -68,6 +70,7 @@ class OptimizationResult(BaseModel):
     model: str | None = None
     provider: str | None = None
     fallback_reason: str | None = None
+    validation: ValidationResult | None = None
 
     @property
     def was_optimized(self) -> bool:
@@ -135,6 +138,22 @@ class OptimizationResult(BaseModel):
             return None
 
         return self.llm_usage.cost_usd
+
+    @property
+    def validation_passed(self) -> bool | None:
+        """Return whether the candidate passed validation."""
+        if self.validation is None:
+            return None
+
+        return self.validation.is_valid
+
+    @property
+    def validation_latency_ms(self) -> float | None:
+        """Return the time spent validating the candidate."""
+        if self.validation is None:
+            return None
+
+        return self.validation.latency_ms
 
 
 class LLMOptimizationOutput(BaseModel):
@@ -222,3 +241,6 @@ class ValidationResult(BaseModel):
     def is_valid(self) -> bool:
         """Return whether the candidate passes validation."""
         return self.decision == ValidationDecision.ACCEPT
+
+
+OptimizationResult.model_rebuild()
