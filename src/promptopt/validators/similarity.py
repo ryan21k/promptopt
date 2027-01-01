@@ -6,12 +6,14 @@ from math import sqrt
 from time import perf_counter
 from typing import ClassVar
 
+from promptopt.rules import remove_filler_phrases
 from promptopt.schemas import (
     ValidationIssue,
     ValidationResult,
     ValidationSeverity,
 )
 from promptopt.validators.base import BaseValidator
+from promptopt.validators.normalization import TextNormalizer
 
 
 class SimilarityValidator(BaseValidator):
@@ -56,7 +58,10 @@ class SimilarityValidator(BaseValidator):
         self,
         accept_threshold: float = 0.80,
         reject_threshold: float = 0.50,
+        normalizer: TextNormalizer | None = None,
     ) -> None:
+        """Initialize lexical similarity validation."""
+
         if not 0 <= reject_threshold < accept_threshold <= 1:
             raise ValueError(
                 "Thresholds must satisfy 0 <= reject_threshold < accept_threshold <= 1."
@@ -64,6 +69,8 @@ class SimilarityValidator(BaseValidator):
 
         self.accept_threshold = accept_threshold
         self.reject_threshold = reject_threshold
+
+        self.normalizer = normalizer if normalizer is not None else TextNormalizer()
 
     @property
     def name(self) -> str:
@@ -144,8 +151,16 @@ class SimilarityValidator(BaseValidator):
         candidate_prompt: str,
     ) -> float:
         """Calculate the combined lexical similarity score."""
-        original = self.tokenize(original_prompt)
-        candidate = self.tokenize(candidate_prompt)
+        normalized_original = self.normalizer.normalize(
+            remove_filler_phrases(original_prompt.strip())
+        )
+
+        normalized_candidate = self.normalizer.normalize(
+            remove_filler_phrases(candidate_prompt.strip())
+        )
+
+        original = self.tokenize(normalized_original)
+        candidate = self.tokenize(normalized_candidate)
 
         jaccard = self.jaccard_similarity(original, candidate)
         cosine = self.cosine_similarity(original, candidate)

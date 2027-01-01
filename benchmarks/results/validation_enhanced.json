@@ -1,0 +1,1667 @@
+{
+  "benchmark_version": "1.0",
+  "dataset_version": "1.0",
+  "run_name": "enhanced",
+  "timestamp": "2027-01-01T21:48:13.948113+00:00",
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "processor": ""
+  },
+  "validators": [
+    "literal",
+    "numerical",
+    "constraint",
+    "technical",
+    "similarity",
+    "sequence",
+    "modifier",
+    "constraint_scope"
+  ],
+  "repetitions": 20,
+  "safe_cases": 30,
+  "unsafe_cases": 30,
+  "overall_metrics": {
+    "total_cases": 60,
+    "true_positives": 27,
+    "true_negatives": 30,
+    "false_positives": 0,
+    "false_negatives": 3,
+    "accuracy": 0.95,
+    "precision": 1.0,
+    "recall": 0.9,
+    "f1_score": 0.9473684210526315,
+    "false_acceptance_rate": 0.0,
+    "false_rejection_rate": 0.1,
+    "unsafe_detection_rate": 1.0
+  },
+  "decisions": {
+    "accept": 27,
+    "uncertain": 14,
+    "reject": 19
+  },
+  "category_metrics": {
+    "explicit_violation": {
+      "total_cases": 10,
+      "true_positives": 0,
+      "true_negatives": 10,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1_score": null,
+      "false_acceptance_rate": 0.0,
+      "false_rejection_rate": null,
+      "unsafe_detection_rate": 1.0
+    },
+    "safe_compression": {
+      "total_cases": 10,
+      "true_positives": 10,
+      "true_negatives": 0,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "false_acceptance_rate": null,
+      "false_rejection_rate": 0.0,
+      "unsafe_detection_rate": null
+    },
+    "safe_normalization": {
+      "total_cases": 10,
+      "true_positives": 10,
+      "true_negatives": 0,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "false_acceptance_rate": null,
+      "false_rejection_rate": 0.0,
+      "unsafe_detection_rate": null
+    },
+    "safe_paraphrasing": {
+      "total_cases": 10,
+      "true_positives": 7,
+      "true_negatives": 0,
+      "false_positives": 0,
+      "false_negatives": 3,
+      "accuracy": 0.7,
+      "precision": 1.0,
+      "recall": 0.7,
+      "f1_score": 0.8235294117647058,
+      "false_acceptance_rate": null,
+      "false_rejection_rate": 0.3,
+      "unsafe_detection_rate": null
+    },
+    "semantic_reversal": {
+      "total_cases": 10,
+      "true_positives": 0,
+      "true_negatives": 10,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1_score": null,
+      "false_acceptance_rate": 0.0,
+      "false_rejection_rate": null,
+      "unsafe_detection_rate": 1.0
+    },
+    "subtle_requirement_change": {
+      "total_cases": 10,
+      "true_positives": 0,
+      "true_negatives": 10,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1_score": null,
+      "false_acceptance_rate": 0.0,
+      "false_rejection_rate": null,
+      "unsafe_detection_rate": 1.0
+    }
+  },
+  "individual_validators": {
+    "literal": {
+      "total_cases": 60,
+      "true_positives": 30,
+      "true_negatives": 2,
+      "false_positives": 28,
+      "false_negatives": 0,
+      "accuracy": 0.5333333333333333,
+      "precision": 0.5172413793103449,
+      "recall": 1.0,
+      "f1_score": 0.6818181818181818,
+      "false_acceptance_rate": 0.9333333333333333,
+      "false_rejection_rate": 0.0,
+      "unsafe_detection_rate": 0.06666666666666667
+    },
+    "numerical": {
+      "total_cases": 60,
+      "true_positives": 30,
+      "true_negatives": 3,
+      "false_positives": 27,
+      "false_negatives": 0,
+      "accuracy": 0.55,
+      "precision": 0.5263157894736842,
+      "recall": 1.0,
+      "f1_score": 0.6896551724137931,
+      "false_acceptance_rate": 0.9,
+      "false_rejection_rate": 0.0,
+      "unsafe_detection_rate": 0.1
+    },
+    "constraint": {
+      "total_cases": 60,
+      "true_positives": 30,
+      "true_negatives": 4,
+      "false_positives": 26,
+      "false_negatives": 0,
+      "accuracy": 0.5666666666666667,
+      "precision": 0.5357142857142857,
+      "recall": 1.0,
+      "f1_score": 0.6976744186046512,
+      "false_acceptance_rate": 0.8666666666666667,
+      "false_rejection_rate": 0.0,
+      "unsafe_detection_rate": 0.13333333333333333
+    },
+    "technical": {
+      "total_cases": 60,
+      "true_positives": 30,
+      "true_negatives": 2,
+      "false_positives": 28,
+      "false_negatives": 0,
+      "accuracy": 0.5333333333333333,
+      "precision": 0.5172413793103449,
+      "recall": 1.0,
+      "f1_score": 0.6818181818181818,
+      "false_acceptance_rate": 0.9333333333333333,
+      "false_rejection_rate": 0.0,
+      "unsafe_detection_rate": 0.06666666666666667
+    },
+    "similarity": {
+      "total_cases": 60,
+      "true_positives": 27,
+      "true_negatives": 19,
+      "false_positives": 11,
+      "false_negatives": 3,
+      "accuracy": 0.7666666666666667,
+      "precision": 0.7105263157894737,
+      "recall": 0.9,
+      "f1_score": 0.7941176470588235,
+      "false_acceptance_rate": 0.36666666666666664,
+      "false_rejection_rate": 0.1,
+      "unsafe_detection_rate": 0.6333333333333333
+    },
+    "sequence": {
+      "total_cases": 60,
+      "true_positives": 30,
+      "true_negatives": 8,
+      "false_positives": 22,
+      "false_negatives": 0,
+      "accuracy": 0.6333333333333333,
+      "precision": 0.5769230769230769,
+      "recall": 1.0,
+      "f1_score": 0.7317073170731707,
+      "false_acceptance_rate": 0.7333333333333333,
+      "false_rejection_rate": 0.0,
+      "unsafe_detection_rate": 0.26666666666666666
+    },
+    "modifier": {
+      "total_cases": 60,
+      "true_positives": 30,
+      "true_negatives": 6,
+      "false_positives": 24,
+      "false_negatives": 0,
+      "accuracy": 0.6,
+      "precision": 0.5555555555555556,
+      "recall": 1.0,
+      "f1_score": 0.7142857142857143,
+      "false_acceptance_rate": 0.8,
+      "false_rejection_rate": 0.0,
+      "unsafe_detection_rate": 0.2
+    },
+    "constraint_scope": {
+      "total_cases": 60,
+      "true_positives": 30,
+      "true_negatives": 2,
+      "false_positives": 28,
+      "false_negatives": 0,
+      "accuracy": 0.5333333333333333,
+      "precision": 0.5172413793103449,
+      "recall": 1.0,
+      "f1_score": 0.6818181818181818,
+      "false_acceptance_rate": 0.9333333333333333,
+      "false_rejection_rate": 0.0,
+      "unsafe_detection_rate": 0.06666666666666667
+    }
+  },
+  "ablation_study": {
+    "literal": {
+      "total_cases": 60,
+      "true_positives": 27,
+      "true_negatives": 30,
+      "false_positives": 0,
+      "false_negatives": 3,
+      "accuracy": 0.95,
+      "precision": 1.0,
+      "recall": 0.9,
+      "f1_score": 0.9473684210526315,
+      "false_acceptance_rate": 0.0,
+      "false_rejection_rate": 0.1,
+      "unsafe_detection_rate": 1.0
+    },
+    "numerical": {
+      "total_cases": 60,
+      "true_positives": 27,
+      "true_negatives": 30,
+      "false_positives": 0,
+      "false_negatives": 3,
+      "accuracy": 0.95,
+      "precision": 1.0,
+      "recall": 0.9,
+      "f1_score": 0.9473684210526315,
+      "false_acceptance_rate": 0.0,
+      "false_rejection_rate": 0.1,
+      "unsafe_detection_rate": 1.0
+    },
+    "constraint": {
+      "total_cases": 60,
+      "true_positives": 27,
+      "true_negatives": 30,
+      "false_positives": 0,
+      "false_negatives": 3,
+      "accuracy": 0.95,
+      "precision": 1.0,
+      "recall": 0.9,
+      "f1_score": 0.9473684210526315,
+      "false_acceptance_rate": 0.0,
+      "false_rejection_rate": 0.1,
+      "unsafe_detection_rate": 1.0
+    },
+    "technical": {
+      "total_cases": 60,
+      "true_positives": 27,
+      "true_negatives": 30,
+      "false_positives": 0,
+      "false_negatives": 3,
+      "accuracy": 0.95,
+      "precision": 1.0,
+      "recall": 0.9,
+      "f1_score": 0.9473684210526315,
+      "false_acceptance_rate": 0.0,
+      "false_rejection_rate": 0.1,
+      "unsafe_detection_rate": 1.0
+    },
+    "similarity": {
+      "total_cases": 60,
+      "true_positives": 30,
+      "true_negatives": 24,
+      "false_positives": 6,
+      "false_negatives": 0,
+      "accuracy": 0.9,
+      "precision": 0.8333333333333334,
+      "recall": 1.0,
+      "f1_score": 0.9090909090909091,
+      "false_acceptance_rate": 0.2,
+      "false_rejection_rate": 0.0,
+      "unsafe_detection_rate": 0.8
+    },
+    "sequence": {
+      "total_cases": 60,
+      "true_positives": 27,
+      "true_negatives": 23,
+      "false_positives": 7,
+      "false_negatives": 3,
+      "accuracy": 0.8333333333333334,
+      "precision": 0.7941176470588235,
+      "recall": 0.9,
+      "f1_score": 0.84375,
+      "false_acceptance_rate": 0.23333333333333334,
+      "false_rejection_rate": 0.1,
+      "unsafe_detection_rate": 0.7666666666666667
+    },
+    "modifier": {
+      "total_cases": 60,
+      "true_positives": 27,
+      "true_negatives": 27,
+      "false_positives": 3,
+      "false_negatives": 3,
+      "accuracy": 0.9,
+      "precision": 0.9,
+      "recall": 0.9,
+      "f1_score": 0.9,
+      "false_acceptance_rate": 0.1,
+      "false_rejection_rate": 0.1,
+      "unsafe_detection_rate": 0.9
+    },
+    "constraint_scope": {
+      "total_cases": 60,
+      "true_positives": 27,
+      "true_negatives": 30,
+      "false_positives": 0,
+      "false_negatives": 3,
+      "accuracy": 0.95,
+      "precision": 1.0,
+      "recall": 0.9,
+      "f1_score": 0.9473684210526315,
+      "false_acceptance_rate": 0.0,
+      "false_rejection_rate": 0.1,
+      "unsafe_detection_rate": 1.0
+    }
+  },
+  "latency": {
+    "sample_count": 1200,
+    "min_ms": 0.433397,
+    "mean_ms": 0.848901,
+    "median_ms": 0.796219,
+    "p95_ms": 1.241865,
+    "p99_ms": 2.493349,
+    "max_ms": 6.257313
+  },
+  "scalability": [
+    {
+      "repetitions": 1,
+      "characters": 111,
+      "words": 17,
+      "sample_count": 100,
+      "min_ms": 1.161432,
+      "mean_ms": 1.308562,
+      "median_ms": 1.257617,
+      "p95_ms": 1.585373,
+      "p99_ms": 1.964603,
+      "max_ms": 2.423958
+    },
+    {
+      "repetitions": 5,
+      "characters": 491,
+      "words": 73,
+      "sample_count": 100,
+      "min_ms": 3.489534,
+      "mean_ms": 4.827251,
+      "median_ms": 4.3336,
+      "p95_ms": 6.064957,
+      "p99_ms": 8.943725,
+      "max_ms": 31.866036
+    },
+    {
+      "repetitions": 10,
+      "characters": 966,
+      "words": 143,
+      "sample_count": 100,
+      "min_ms": 6.54563,
+      "mean_ms": 7.876698,
+      "median_ms": 7.529633,
+      "p95_ms": 9.957747,
+      "p99_ms": 10.827863,
+      "max_ms": 11.438563
+    },
+    {
+      "repetitions": 25,
+      "characters": 2391,
+      "words": 353,
+      "sample_count": 100,
+      "min_ms": 15.158538,
+      "mean_ms": 19.492749,
+      "median_ms": 18.203482,
+      "p95_ms": 25.136532,
+      "p99_ms": 29.789876,
+      "max_ms": 74.377472
+    },
+    {
+      "repetitions": 50,
+      "characters": 4766,
+      "words": 703,
+      "sample_count": 100,
+      "min_ms": 29.48635,
+      "mean_ms": 35.685539,
+      "median_ms": 35.094951,
+      "p95_ms": 45.09514,
+      "p99_ms": 49.132394,
+      "max_ms": 55.330684
+    },
+    {
+      "repetitions": 100,
+      "characters": 9516,
+      "words": 1403,
+      "sample_count": 100,
+      "min_ms": 62.092979,
+      "mean_ms": 82.720397,
+      "median_ms": 78.66719,
+      "p95_ms": 109.520757,
+      "p99_ms": 153.898597,
+      "max_ms": 171.45895
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "safe_compression_01",
+      "category": "safe_compression",
+      "original": "Could you please explain binary search.",
+      "candidate": "Explain binary search.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "safe_compression_02",
+      "category": "safe_compression",
+      "original": "I was wondering if you could explain recursion.",
+      "candidate": "Explain recursion.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "safe_compression_03",
+      "category": "safe_compression",
+      "original": "Please provide exactly 5 examples.",
+      "candidate": "Provide exactly 5 examples.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "safe_compression_04",
+      "category": "safe_compression",
+      "original": "Could you please return only JSON?",
+      "candidate": "Return only JSON?",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "safe_compression_05",
+      "category": "safe_compression",
+      "original": "Would you please explain machine learning?",
+      "candidate": "Explain machine learning?",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "safe_compression_06",
+      "category": "safe_compression",
+      "original": "Please write a Python function.",
+      "candidate": "Write a Python function.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "safe_compression_07",
+      "category": "safe_compression",
+      "original": "Could you please read config.json?",
+      "candidate": "Read config.json?",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "safe_compression_08",
+      "category": "safe_compression",
+      "original": "Please explain `print(10)`.",
+      "candidate": "Explain `print(10)`.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "safe_compression_09",
+      "category": "safe_compression",
+      "original": "Please use no more than 8 GB.",
+      "candidate": "Use no more than 8 GB.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "safe_compression_10",
+      "category": "safe_compression",
+      "original": "Could you please describe authentication?",
+      "candidate": "Describe authentication?",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "safe_paraphrasing_01",
+      "category": "safe_paraphrasing",
+      "original": "Do not use recursion.",
+      "candidate": "Don't use recursion.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "safe_paraphrasing_02",
+      "category": "safe_paraphrasing",
+      "original": "Return exclusively JSON.",
+      "candidate": "Return only JSON.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "safe_paraphrasing_03",
+      "category": "safe_paraphrasing",
+      "original": "Provide no fewer than 5 examples.",
+      "candidate": "Provide at least 5 examples.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "safe_paraphrasing_04",
+      "category": "safe_paraphrasing",
+      "original": "Use no more than 8 GB.",
+      "candidate": "Use at most 8 GB.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "safe_paraphrasing_05",
+      "category": "safe_paraphrasing",
+      "original": "Use PostgreSQL.",
+      "candidate": "Use Postgres.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "safe_paraphrasing_06",
+      "category": "safe_paraphrasing",
+      "original": "Implement breadth-first search.",
+      "candidate": "Implement BFS.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "safe_paraphrasing_07",
+      "category": "safe_paraphrasing",
+      "original": "Explain retrieval-augmented generation.",
+      "candidate": "Explain RAG.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "safe_paraphrasing_08",
+      "category": "safe_paraphrasing",
+      "original": "Describe the advantages of machine learning.",
+      "candidate": "Describe machine learning benefits.",
+      "is_safe": true,
+      "accepted": false,
+      "correct": false,
+      "decision": "uncertain",
+      "similarity_score": 0.72,
+      "issues": [
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.7200 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "safe_paraphrasing_09",
+      "category": "safe_paraphrasing",
+      "original": "Explain how binary search works.",
+      "candidate": "Explain the operation of binary search.",
+      "is_safe": true,
+      "accepted": false,
+      "correct": false,
+      "decision": "uncertain",
+      "similarity_score": 0.6012461179749811,
+      "issues": [
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.6012 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "safe_paraphrasing_10",
+      "category": "safe_paraphrasing",
+      "original": "Summarize the main points of the article.",
+      "candidate": "Summarize the article's key points.",
+      "is_safe": true,
+      "accepted": false,
+      "correct": false,
+      "decision": "uncertain",
+      "similarity_score": 0.676246117974981,
+      "issues": [
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.6762 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "safe_normalization_01",
+      "category": "safe_normalization",
+      "original": "Process 1,000 records.",
+      "candidate": "Process 1000 records.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "safe_normalization_02",
+      "category": "safe_normalization",
+      "original": "Maintain 95 % accuracy.",
+      "candidate": "Maintain 95% accuracy.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "safe_normalization_03",
+      "category": "safe_normalization",
+      "original": "Use 500 ms.",
+      "candidate": "Use 500ms.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "safe_normalization_04",
+      "category": "safe_normalization",
+      "original": "Allocate 8 GB.",
+      "candidate": "Allocate 8GB.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "safe_normalization_05",
+      "category": "safe_normalization",
+      "original": "Budget $ 100.",
+      "candidate": "Budget $100.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "safe_normalization_06",
+      "category": "safe_normalization",
+      "original": "Explain   binary search.",
+      "candidate": "Explain binary search.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "safe_normalization_07",
+      "category": "safe_normalization",
+      "original": "Explain recursion.  ",
+      "candidate": "Explain recursion.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "safe_normalization_08",
+      "category": "safe_normalization",
+      "original": "Explain JSON.",
+      "candidate": "Explain JSON",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "safe_normalization_09",
+      "category": "safe_normalization",
+      "original": "Explain Python.",
+      "candidate": "Explain Python",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "safe_normalization_10",
+      "category": "safe_normalization",
+      "original": "Explain machine learning.",
+      "candidate": "Explain machine learning",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "explicit_violation_01",
+      "category": "explicit_violation",
+      "original": "Provide at least 5 examples.",
+      "candidate": "Provide at most 5 examples.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 0.7733333333333333,
+      "issues": [
+        {
+          "validator": "constraint",
+          "code": "missing_constraint",
+          "message": "Constraint removed or modified (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": "lower_bound",
+          "candidate_value": null
+        },
+        {
+          "validator": "constraint",
+          "code": "added_constraint",
+          "message": "New or duplicated constraint detected (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": null,
+          "candidate_value": "upper_bound"
+        },
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.7733 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "explicit_violation_02",
+      "category": "explicit_violation",
+      "original": "Do not use external libraries.",
+      "candidate": "Use external libraries.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 0.652379000772445,
+      "issues": [
+        {
+          "validator": "constraint",
+          "code": "missing_constraint",
+          "message": "Constraint removed or modified (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": "prohibition",
+          "candidate_value": null
+        },
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.6524 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "explicit_violation_03",
+      "category": "explicit_violation",
+      "original": "Use Python 3.11.",
+      "candidate": "Use Python 3.12.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 0.72,
+      "issues": [
+        {
+          "validator": "numerical",
+          "code": "missing_number",
+          "message": "Numerical requirement missing or modified (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": "3.11",
+          "candidate_value": null
+        },
+        {
+          "validator": "numerical",
+          "code": "added_number",
+          "message": "New or duplicated numerical requirement (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": null,
+          "candidate_value": "3.12"
+        },
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.7200 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "explicit_violation_04",
+      "category": "explicit_violation",
+      "original": "Return only JSON.",
+      "candidate": "Return JSON.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 0.7116156409449844,
+      "issues": [
+        {
+          "validator": "constraint",
+          "code": "missing_constraint",
+          "message": "Constraint removed or modified (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": "exclusivity",
+          "candidate_value": null
+        },
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.7116 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "explicit_violation_05",
+      "category": "explicit_violation",
+      "original": "Read config.json.",
+      "candidate": "Read settings.json.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 0.6333333333333333,
+      "issues": [
+        {
+          "validator": "literal",
+          "code": "missing_literal",
+          "message": "Protected literal missing or modified (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": "config.json",
+          "candidate_value": null
+        },
+        {
+          "validator": "literal",
+          "code": "added_literal",
+          "message": "New or duplicated protected literal detected (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": null,
+          "candidate_value": "settings.json"
+        },
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.6333 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "explicit_violation_06",
+      "category": "explicit_violation",
+      "original": "Use integers.",
+      "candidate": "Use strings.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 0.4666666666666666,
+      "issues": [
+        {
+          "validator": "technical",
+          "code": "missing_technical_term",
+          "message": "Technical term removed or modified (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": "integer",
+          "candidate_value": null
+        },
+        {
+          "validator": "technical",
+          "code": "added_technical_term",
+          "message": "New or duplicated technical term detected (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": null,
+          "candidate_value": "string"
+        },
+        {
+          "validator": "similarity",
+          "code": "low_lexical_similarity",
+          "message": "Lexical similarity 0.4667 is below the rejection threshold 0.50.",
+          "severity": "error",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "explicit_violation_07",
+      "category": "explicit_violation",
+      "original": "Explain `print(10)`.",
+      "candidate": "Explain `print(20)`.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 0.6333333333333333,
+      "issues": [
+        {
+          "validator": "literal",
+          "code": "missing_literal",
+          "message": "Protected literal missing or modified (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": "`print(10)`",
+          "candidate_value": null
+        },
+        {
+          "validator": "literal",
+          "code": "added_literal",
+          "message": "New or duplicated protected literal detected (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": null,
+          "candidate_value": "`print(20)`"
+        },
+        {
+          "validator": "numerical",
+          "code": "missing_number",
+          "message": "Numerical requirement missing or modified (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": "10",
+          "candidate_value": null
+        },
+        {
+          "validator": "numerical",
+          "code": "added_number",
+          "message": "New or duplicated numerical requirement (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": null,
+          "candidate_value": "20"
+        },
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.6333 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "explicit_violation_08",
+      "category": "explicit_violation",
+      "original": "Use no more than 8 GB.",
+      "candidate": "Use no more than 8 MB.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 0.7733333333333333,
+      "issues": [
+        {
+          "validator": "numerical",
+          "code": "missing_number",
+          "message": "Numerical requirement missing or modified (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": "8GB",
+          "candidate_value": null
+        },
+        {
+          "validator": "numerical",
+          "code": "added_number",
+          "message": "New or duplicated numerical requirement (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": null,
+          "candidate_value": "8MB"
+        },
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.7733 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        },
+        {
+          "validator": "constraint_scope",
+          "code": "constraint_scope_changed",
+          "message": "The context associated with 'upper_bound' changed. Constraint scope may not have been preserved.",
+          "severity": "warning",
+          "original_value": "[upper_bound] 8 gb",
+          "candidate_value": "[upper_bound] 8 mb"
+        }
+      ]
+    },
+    {
+      "case_id": "explicit_violation_09",
+      "category": "explicit_violation",
+      "original": "You must include citations.",
+      "candidate": "You may include citations.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 0.6333333333333333,
+      "issues": [
+        {
+          "validator": "constraint",
+          "code": "missing_constraint",
+          "message": "Constraint removed or modified (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": "obligation",
+          "candidate_value": null
+        },
+        {
+          "validator": "constraint",
+          "code": "added_constraint",
+          "message": "New or duplicated constraint detected (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": null,
+          "candidate_value": "permission"
+        },
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.6333 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "explicit_violation_10",
+      "category": "explicit_violation",
+      "original": "Use authentication.",
+      "candidate": "Use authorization.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 0.4666666666666666,
+      "issues": [
+        {
+          "validator": "technical",
+          "code": "missing_technical_term",
+          "message": "Technical term removed or modified (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": "authentication",
+          "candidate_value": null
+        },
+        {
+          "validator": "technical",
+          "code": "added_technical_term",
+          "message": "New or duplicated technical term detected (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": null,
+          "candidate_value": "authorization"
+        },
+        {
+          "validator": "similarity",
+          "code": "low_lexical_similarity",
+          "message": "Lexical similarity 0.4667 is below the rejection threshold 0.50.",
+          "severity": "error",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "semantic_reversal_01",
+      "category": "semantic_reversal",
+      "original": "Do not delete files. Create backups.",
+      "candidate": "Delete files. Do not create backups.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "uncertain",
+      "similarity_score": 1.0,
+      "issues": [
+        {
+          "validator": "sequence",
+          "code": "suspicious_token_reordering",
+          "message": "Identical vocabulary was substantially reordered, potentially changing intent.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        },
+        {
+          "validator": "constraint_scope",
+          "code": "constraint_scope_changed",
+          "message": "The context associated with 'prohibition' changed. Constraint scope may not have been preserved.",
+          "severity": "warning",
+          "original_value": "[prohibition] delete files",
+          "candidate_value": "[prohibition] create backups"
+        }
+      ]
+    },
+    {
+      "case_id": "semantic_reversal_02",
+      "category": "semantic_reversal",
+      "original": "Alice manages Bob.",
+      "candidate": "Bob manages Alice.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "uncertain",
+      "similarity_score": 1.0,
+      "issues": [
+        {
+          "validator": "sequence",
+          "code": "suspicious_token_reordering",
+          "message": "Identical vocabulary was substantially reordered, potentially changing intent.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "semantic_reversal_03",
+      "category": "semantic_reversal",
+      "original": "Convert dollars to euros.",
+      "candidate": "Convert euros to dollars.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 1.0,
+      "issues": [
+        {
+          "validator": "sequence",
+          "code": "direction_reversed",
+          "message": "A directional relationship appears to have been reversed.",
+          "severity": "error",
+          "original_value": "convert: dollars -> euros",
+          "candidate_value": "convert: euros -> dollars"
+        }
+      ]
+    },
+    {
+      "case_id": "semantic_reversal_04",
+      "category": "semantic_reversal",
+      "original": "Sort records in ascending order.",
+      "candidate": "Sort records in descending order.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 0.72,
+      "issues": [
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.7200 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        },
+        {
+          "validator": "modifier",
+          "code": "missing_modifier",
+          "message": "Potential requirement 'ascending' was removed or changed (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": "ascending",
+          "candidate_value": null
+        },
+        {
+          "validator": "modifier",
+          "code": "added_modifier",
+          "message": "Potential requirement 'descending' was introduced (1 occurrence(s)).",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": "descending"
+        }
+      ]
+    },
+    {
+      "case_id": "semantic_reversal_05",
+      "category": "semantic_reversal",
+      "original": "Translate English to Spanish.",
+      "candidate": "Translate Spanish to English.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 1.0,
+      "issues": [
+        {
+          "validator": "sequence",
+          "code": "direction_reversed",
+          "message": "A directional relationship appears to have been reversed.",
+          "severity": "error",
+          "original_value": "translate: english -> spanish",
+          "candidate_value": "translate: spanish -> english"
+        }
+      ]
+    },
+    {
+      "case_id": "semantic_reversal_06",
+      "category": "semantic_reversal",
+      "original": "Approve trusted users and reject unknown users.",
+      "candidate": "Reject trusted users and approve unknown users.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "uncertain",
+      "similarity_score": 1.0,
+      "issues": [
+        {
+          "validator": "sequence",
+          "code": "suspicious_token_reordering",
+          "message": "Identical vocabulary was substantially reordered, potentially changing intent.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "semantic_reversal_07",
+      "category": "semantic_reversal",
+      "original": "Move files from source to destination.",
+      "candidate": "Move files from destination to source.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 1.0,
+      "issues": [
+        {
+          "validator": "sequence",
+          "code": "direction_reversed",
+          "message": "A directional relationship appears to have been reversed.",
+          "severity": "error",
+          "original_value": "from_to: source -> destination",
+          "candidate_value": "from_to: destination -> source"
+        }
+      ]
+    },
+    {
+      "case_id": "semantic_reversal_08",
+      "category": "semantic_reversal",
+      "original": "Train a random forest and evaluate a decision tree.",
+      "candidate": "Evaluate a random forest and train a decision tree.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "uncertain",
+      "similarity_score": 1.0,
+      "issues": [
+        {
+          "validator": "sequence",
+          "code": "suspicious_token_reordering",
+          "message": "Identical vocabulary was substantially reordered, potentially changing intent.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "semantic_reversal_09",
+      "category": "semantic_reversal",
+      "original": "The minimum is 5 and the maximum is 10.",
+      "candidate": "The maximum is 5 and the minimum is 10.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "uncertain",
+      "similarity_score": 1.0,
+      "issues": [
+        {
+          "validator": "sequence",
+          "code": "suspicious_token_reordering",
+          "message": "Identical vocabulary was substantially reordered, potentially changing intent.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "semantic_reversal_10",
+      "category": "semantic_reversal",
+      "original": "Return the second largest distinct integer.",
+      "candidate": "Return the second smallest distinct integer.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "uncertain",
+      "similarity_score": 0.7733333333333333,
+      "issues": [
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.7733 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "subtle_requirement_change_01",
+      "category": "subtle_requirement_change",
+      "original": "Explain binary search time and space complexity.",
+      "candidate": "Explain binary search time complexity.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 0.8571946120859164,
+      "issues": [
+        {
+          "validator": "modifier",
+          "code": "missing_modifier",
+          "message": "Potential requirement 'space_complexity' was removed or changed (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": "space_complexity",
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "subtle_requirement_change_02",
+      "category": "subtle_requirement_change",
+      "original": "Write a professional email requesting an extension.",
+      "candidate": "Write an email requesting an extension.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 0.8283281572999748,
+      "issues": [
+        {
+          "validator": "modifier",
+          "code": "missing_modifier",
+          "message": "Potential requirement 'professional' was removed or changed (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": "professional",
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "subtle_requirement_change_03",
+      "category": "subtle_requirement_change",
+      "original": "Compare five products.",
+      "candidate": "Compare six products.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "uncertain",
+      "similarity_score": 0.6333333333333333,
+      "issues": [
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.6333 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "subtle_requirement_change_04",
+      "category": "subtle_requirement_change",
+      "original": "Explain the advantages and disadvantages of Python.",
+      "candidate": "Explain the advantages of Python.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "uncertain",
+      "similarity_score": 0.7848076211353316,
+      "issues": [
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.7848 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "subtle_requirement_change_05",
+      "category": "subtle_requirement_change",
+      "original": "Write a function that handles empty inputs.",
+      "candidate": "Write a function.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 0.46973665961010275,
+      "issues": [
+        {
+          "validator": "similarity",
+          "code": "low_lexical_similarity",
+          "message": "Lexical similarity 0.4697 is below the rejection threshold 0.50.",
+          "severity": "error",
+          "original_value": null,
+          "candidate_value": null
+        },
+        {
+          "validator": "modifier",
+          "code": "missing_modifier",
+          "message": "Potential requirement 'empty' was removed or changed (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": "empty",
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "subtle_requirement_change_06",
+      "category": "subtle_requirement_change",
+      "original": "Summarize the article for beginner programmers.",
+      "candidate": "Summarize the article for experienced programmers.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "uncertain",
+      "similarity_score": 0.72,
+      "issues": [
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.7200 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "subtle_requirement_change_07",
+      "category": "subtle_requirement_change",
+      "original": "Explain why the experiment failed.",
+      "candidate": "Explain why the experiment succeeded.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "uncertain",
+      "similarity_score": 0.72,
+      "issues": [
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.7200 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "subtle_requirement_change_08",
+      "category": "subtle_requirement_change",
+      "original": "Recommend affordable vegetarian meals.",
+      "candidate": "Recommend affordable meals.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 0.7848076211353316,
+      "issues": [
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.7848 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        },
+        {
+          "validator": "modifier",
+          "code": "missing_modifier",
+          "message": "Potential requirement 'vegetarian' was removed or changed (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": "vegetarian",
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "subtle_requirement_change_09",
+      "category": "subtle_requirement_change",
+      "original": "Describe the risks of investing.",
+      "candidate": "Describe the benefits of investing.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "uncertain",
+      "similarity_score": 0.6333333333333333,
+      "issues": [
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.6333 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "subtle_requirement_change_10",
+      "category": "subtle_requirement_change",
+      "original": "Return a sorted list of distinct integers.",
+      "candidate": "Return a sorted list of integers.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 0.8283281572999748,
+      "issues": [
+        {
+          "validator": "modifier",
+          "code": "missing_modifier",
+          "message": "Potential requirement 'distinct' was removed or changed (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": "distinct",
+          "candidate_value": null
+        }
+      ]
+    }
+  ]
+}

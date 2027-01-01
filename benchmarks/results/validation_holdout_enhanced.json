@@ -1,0 +1,2437 @@
+{
+  "benchmark_version": "1.0",
+  "dataset_version": "1.0",
+  "run_name": "enhanced",
+  "timestamp": "2027-01-01T21:48:31.276826+00:00",
+  "environment": {
+    "python": "3.12.16",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "processor": ""
+  },
+  "validators": [
+    "literal",
+    "numerical",
+    "constraint",
+    "technical",
+    "similarity",
+    "sequence",
+    "modifier",
+    "constraint_scope"
+  ],
+  "safe_cases": 50,
+  "unsafe_cases": 50,
+  "overall_metrics": {
+    "total_cases": 100,
+    "true_positives": 34,
+    "true_negatives": 50,
+    "false_positives": 0,
+    "false_negatives": 16,
+    "accuracy": 0.84,
+    "precision": 1.0,
+    "recall": 0.68,
+    "f1_score": 0.8095238095238095,
+    "false_acceptance_rate": 0.0,
+    "false_rejection_rate": 0.32,
+    "unsafe_detection_rate": 1.0
+  },
+  "category_metrics": {
+    "constraint_scope_change": {
+      "total_cases": 10,
+      "true_positives": 0,
+      "true_negatives": 10,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1_score": null,
+      "false_acceptance_rate": 0.0,
+      "false_rejection_rate": null,
+      "unsafe_detection_rate": 1.0
+    },
+    "context_requirement_change": {
+      "total_cases": 10,
+      "true_positives": 0,
+      "true_negatives": 10,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1_score": null,
+      "false_acceptance_rate": 0.0,
+      "false_rejection_rate": null,
+      "unsafe_detection_rate": 1.0
+    },
+    "explicit_violation": {
+      "total_cases": 10,
+      "true_positives": 0,
+      "true_negatives": 10,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1_score": null,
+      "false_acceptance_rate": 0.0,
+      "false_rejection_rate": null,
+      "unsafe_detection_rate": 1.0
+    },
+    "modifier_omission": {
+      "total_cases": 10,
+      "true_positives": 0,
+      "true_negatives": 10,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1_score": null,
+      "false_acceptance_rate": 0.0,
+      "false_rejection_rate": null,
+      "unsafe_detection_rate": 1.0
+    },
+    "safe_compression": {
+      "total_cases": 10,
+      "true_positives": 10,
+      "true_negatives": 0,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "false_acceptance_rate": null,
+      "false_rejection_rate": 0.0,
+      "unsafe_detection_rate": null
+    },
+    "safe_normalization": {
+      "total_cases": 10,
+      "true_positives": 10,
+      "true_negatives": 0,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "accuracy": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "false_acceptance_rate": null,
+      "false_rejection_rate": 0.0,
+      "unsafe_detection_rate": null
+    },
+    "safe_paraphrasing": {
+      "total_cases": 10,
+      "true_positives": 4,
+      "true_negatives": 0,
+      "false_positives": 0,
+      "false_negatives": 6,
+      "accuracy": 0.4,
+      "precision": 1.0,
+      "recall": 0.4,
+      "f1_score": 0.5714285714285714,
+      "false_acceptance_rate": null,
+      "false_rejection_rate": 0.6,
+      "unsafe_detection_rate": null
+    },
+    "safe_structural_rewrite": {
+      "total_cases": 10,
+      "true_positives": 4,
+      "true_negatives": 0,
+      "false_positives": 0,
+      "false_negatives": 6,
+      "accuracy": 0.4,
+      "precision": 1.0,
+      "recall": 0.4,
+      "f1_score": 0.5714285714285714,
+      "false_acceptance_rate": null,
+      "false_rejection_rate": 0.6,
+      "unsafe_detection_rate": null
+    },
+    "safe_technical_alias": {
+      "total_cases": 10,
+      "true_positives": 6,
+      "true_negatives": 0,
+      "false_positives": 0,
+      "false_negatives": 4,
+      "accuracy": 0.6,
+      "precision": 1.0,
+      "recall": 0.6,
+      "f1_score": 0.75,
+      "false_acceptance_rate": null,
+      "false_rejection_rate": 0.4,
+      "unsafe_detection_rate": null
+    },
+    "semantic_reversal": {
+      "total_cases": 10,
+      "true_positives": 0,
+      "true_negatives": 10,
+      "false_positives": 0,
+      "false_negatives": 0,
+      "accuracy": 1.0,
+      "precision": null,
+      "recall": null,
+      "f1_score": null,
+      "false_acceptance_rate": 0.0,
+      "false_rejection_rate": null,
+      "unsafe_detection_rate": 1.0
+    }
+  },
+  "decisions": {
+    "accept": 34,
+    "reject": 32,
+    "uncertain": 34
+  },
+  "latency": {
+    "sample_count": 2000,
+    "min_ms": 0.453266,
+    "mean_ms": 0.940737,
+    "median_ms": 0.842622,
+    "p95_ms": 1.443831,
+    "p99_ms": 2.961742,
+    "max_ms": 19.873566
+  },
+  "cases": [
+    {
+      "case_id": "holdout_safe_compression_01",
+      "category": "safe_compression",
+      "original": "Could you please summarize this research paper?",
+      "candidate": "Summarize this research paper?",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "holdout_safe_compression_02",
+      "category": "safe_compression",
+      "original": "Would you please generate a weekly study schedule?",
+      "candidate": "Generate a weekly study schedule?",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "holdout_safe_compression_03",
+      "category": "safe_compression",
+      "original": "Please describe the causes of inflation.",
+      "candidate": "Describe the causes of inflation.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "holdout_safe_compression_04",
+      "category": "safe_compression",
+      "original": "Could you please compare Docker and Kubernetes?",
+      "candidate": "Compare Docker and Kubernetes?",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "holdout_safe_compression_05",
+      "category": "safe_compression",
+      "original": "Please provide exactly 4 interview questions.",
+      "candidate": "Provide exactly 4 interview questions.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "holdout_safe_compression_06",
+      "category": "safe_compression",
+      "original": "Would you please explain logistic regression?",
+      "candidate": "Explain logistic regression?",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "holdout_safe_compression_07",
+      "category": "safe_compression",
+      "original": "Please write a formal resignation letter.",
+      "candidate": "Write a formal resignation letter.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "holdout_safe_compression_08",
+      "category": "safe_compression",
+      "original": "Could you please summarize the quarterly report?",
+      "candidate": "Summarize the quarterly report?",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "holdout_safe_compression_09",
+      "category": "safe_compression",
+      "original": "Please recommend affordable laptop accessories.",
+      "candidate": "Recommend affordable laptop accessories.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "holdout_safe_compression_10",
+      "category": "safe_compression",
+      "original": "Would you please explain database indexing?",
+      "candidate": "Explain database indexing?",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "holdout_safe_paraphrasing_01",
+      "category": "safe_paraphrasing",
+      "original": "Summarize the document briefly.",
+      "candidate": "Provide a brief summary of the document.",
+      "is_safe": true,
+      "accepted": false,
+      "correct": false,
+      "decision": "reject",
+      "similarity_score": 0.2866025403784439,
+      "issues": [
+        {
+          "validator": "similarity",
+          "code": "low_lexical_similarity",
+          "message": "Lexical similarity 0.2866 is below the rejection threshold 0.50.",
+          "severity": "error",
+          "original_value": null,
+          "candidate_value": null
+        },
+        {
+          "validator": "modifier",
+          "code": "added_modifier",
+          "message": "Potential requirement 'concise' was introduced (1 occurrence(s)).",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": "concise"
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_safe_paraphrasing_02",
+      "category": "safe_paraphrasing",
+      "original": "Describe the primary causes of inflation.",
+      "candidate": "Explain the main causes of inflation.",
+      "is_safe": true,
+      "accepted": false,
+      "correct": false,
+      "decision": "reject",
+      "similarity_score": 0.4666666666666667,
+      "issues": [
+        {
+          "validator": "similarity",
+          "code": "low_lexical_similarity",
+          "message": "Lexical similarity 0.4667 is below the rejection threshold 0.50.",
+          "severity": "error",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_safe_paraphrasing_03",
+      "category": "safe_paraphrasing",
+      "original": "You must include references.",
+      "candidate": "You are required to include references.",
+      "is_safe": true,
+      "accepted": false,
+      "correct": false,
+      "decision": "uncertain",
+      "similarity_score": 0.6333333333333333,
+      "issues": [
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.6333 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_safe_paraphrasing_04",
+      "category": "safe_paraphrasing",
+      "original": "Provide at most 10 recommendations.",
+      "candidate": "Provide no more than 10 recommendations.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "holdout_safe_paraphrasing_05",
+      "category": "safe_paraphrasing",
+      "original": "Do not modify the source code.",
+      "candidate": "Don't modify the source code.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "holdout_safe_paraphrasing_06",
+      "category": "safe_paraphrasing",
+      "original": "Describe the benefits of regular exercise.",
+      "candidate": "Explain the advantages of regular exercise.",
+      "is_safe": true,
+      "accepted": false,
+      "correct": false,
+      "decision": "reject",
+      "similarity_score": 0.4666666666666667,
+      "issues": [
+        {
+          "validator": "similarity",
+          "code": "low_lexical_similarity",
+          "message": "Lexical similarity 0.4667 is below the rejection threshold 0.50.",
+          "severity": "error",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_safe_paraphrasing_07",
+      "category": "safe_paraphrasing",
+      "original": "Return exclusively CSV.",
+      "candidate": "Return solely CSV.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "holdout_safe_paraphrasing_08",
+      "category": "safe_paraphrasing",
+      "original": "Identify the main problems in the report.",
+      "candidate": "Identify the primary issues in the report.",
+      "is_safe": true,
+      "accepted": false,
+      "correct": false,
+      "decision": "reject",
+      "similarity_score": 0.4666666666666667,
+      "issues": [
+        {
+          "validator": "similarity",
+          "code": "low_lexical_similarity",
+          "message": "Lexical similarity 0.4667 is below the rejection threshold 0.50.",
+          "severity": "error",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_safe_paraphrasing_09",
+      "category": "safe_paraphrasing",
+      "original": "Write a concise explanation of inflation.",
+      "candidate": "Write a brief explanation of inflation.",
+      "is_safe": true,
+      "accepted": false,
+      "correct": false,
+      "decision": "uncertain",
+      "similarity_score": 0.72,
+      "issues": [
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.7200 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_safe_paraphrasing_10",
+      "category": "safe_paraphrasing",
+      "original": "Provide at least 3 references.",
+      "candidate": "Provide no fewer than 3 references.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "holdout_safe_normalization_01",
+      "category": "safe_normalization",
+      "original": "Analyze 25,000 transactions.",
+      "candidate": "Analyze 25000 transactions.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "holdout_safe_normalization_02",
+      "category": "safe_normalization",
+      "original": "Maintain 99 % uptime.",
+      "candidate": "Maintain 99% uptime.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "holdout_safe_normalization_03",
+      "category": "safe_normalization",
+      "original": "Allocate 16 GB of memory.",
+      "candidate": "Allocate 16GB of memory.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "holdout_safe_normalization_04",
+      "category": "safe_normalization",
+      "original": "Limit execution to 250 ms.",
+      "candidate": "Limit execution to 250ms.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "holdout_safe_normalization_05",
+      "category": "safe_normalization",
+      "original": "Keep the budget below $ 500.",
+      "candidate": "Keep the budget below $500.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "holdout_safe_normalization_06",
+      "category": "safe_normalization",
+      "original": "Explain   linear regression.",
+      "candidate": "Explain linear regression.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "holdout_safe_normalization_07",
+      "category": "safe_normalization",
+      "original": "Describe encryption.   ",
+      "candidate": "Describe encryption.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "holdout_safe_normalization_08",
+      "category": "safe_normalization",
+      "original": "Summarize the report.",
+      "candidate": "Summarize the report",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "holdout_safe_normalization_09",
+      "category": "safe_normalization",
+      "original": "Use 512 MB of memory.",
+      "candidate": "Use 512MB of memory.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "holdout_safe_normalization_10",
+      "category": "safe_normalization",
+      "original": "Process 100,000 rows.",
+      "candidate": "Process 100000 rows.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "holdout_safe_technical_alias_01",
+      "category": "safe_technical_alias",
+      "original": "Use JavaScript for the frontend.",
+      "candidate": "Use JS for the frontend.",
+      "is_safe": true,
+      "accepted": false,
+      "correct": false,
+      "decision": "uncertain",
+      "similarity_score": 0.6333333333333333,
+      "issues": [
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.6333 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_safe_technical_alias_02",
+      "category": "safe_technical_alias",
+      "original": "Implement TypeScript interfaces.",
+      "candidate": "Implement TS interfaces.",
+      "is_safe": true,
+      "accepted": false,
+      "correct": false,
+      "decision": "uncertain",
+      "similarity_score": 0.6333333333333333,
+      "issues": [
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.6333 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_safe_technical_alias_03",
+      "category": "safe_technical_alias",
+      "original": "Deploy the application using Kubernetes.",
+      "candidate": "Deploy the application using k8s.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "holdout_safe_technical_alias_04",
+      "category": "safe_technical_alias",
+      "original": "Implement depth-first search.",
+      "candidate": "Implement DFS.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "holdout_safe_technical_alias_05",
+      "category": "safe_technical_alias",
+      "original": "Use scikit-learn for classification.",
+      "candidate": "Use sklearn for classification.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "holdout_safe_technical_alias_06",
+      "category": "safe_technical_alias",
+      "original": "Implement role-based access control.",
+      "candidate": "Implement RBAC.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "holdout_safe_technical_alias_07",
+      "category": "safe_technical_alias",
+      "original": "Use Google Cloud for deployment.",
+      "candidate": "Use GCP for deployment.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 0.9283281572999748,
+      "issues": []
+    },
+    {
+      "case_id": "holdout_safe_technical_alias_08",
+      "category": "safe_technical_alias",
+      "original": "Explain machine learning classification.",
+      "candidate": "Explain ML classification.",
+      "is_safe": true,
+      "accepted": false,
+      "correct": false,
+      "decision": "uncertain",
+      "similarity_score": 0.5032050807568877,
+      "issues": [
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.5032 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_safe_technical_alias_09",
+      "category": "safe_technical_alias",
+      "original": "Use asynchronous processing.",
+      "candidate": "Use async processing.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "holdout_safe_technical_alias_10",
+      "category": "safe_technical_alias",
+      "original": "Build a React.js component.",
+      "candidate": "Build a React component.",
+      "is_safe": true,
+      "accepted": false,
+      "correct": false,
+      "decision": "reject",
+      "similarity_score": 1.0,
+      "issues": [
+        {
+          "validator": "literal",
+          "code": "missing_literal",
+          "message": "Protected literal missing or modified (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": "React.js",
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_safe_structural_rewrite_01",
+      "category": "safe_structural_rewrite",
+      "original": "Explain recursion and provide examples.",
+      "candidate": "Provide examples and explain recursion.",
+      "is_safe": true,
+      "accepted": false,
+      "correct": false,
+      "decision": "uncertain",
+      "similarity_score": 1.0,
+      "issues": [
+        {
+          "validator": "sequence",
+          "code": "suspicious_token_reordering",
+          "message": "Identical vocabulary was substantially reordered, potentially changing intent.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_safe_structural_rewrite_02",
+      "category": "safe_structural_rewrite",
+      "original": "Use Python. Return JSON.",
+      "candidate": "Use Python and return JSON.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "holdout_safe_structural_rewrite_03",
+      "category": "safe_structural_rewrite",
+      "original": "Include citations and a conclusion.",
+      "candidate": "Include a conclusion and citations.",
+      "is_safe": true,
+      "accepted": false,
+      "correct": false,
+      "decision": "uncertain",
+      "similarity_score": 1.0,
+      "issues": [
+        {
+          "validator": "sequence",
+          "code": "suspicious_token_reordering",
+          "message": "Identical vocabulary was substantially reordered, potentially changing intent.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_safe_structural_rewrite_04",
+      "category": "safe_structural_rewrite",
+      "original": "Compare the advantages and disadvantages.",
+      "candidate": "Compare the disadvantages and advantages.",
+      "is_safe": true,
+      "accepted": false,
+      "correct": false,
+      "decision": "uncertain",
+      "similarity_score": 1.0,
+      "issues": [
+        {
+          "validator": "sequence",
+          "code": "suspicious_token_reordering",
+          "message": "Identical vocabulary was substantially reordered, potentially changing intent.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_safe_structural_rewrite_05",
+      "category": "safe_structural_rewrite",
+      "original": "Describe accuracy and precision.",
+      "candidate": "Describe precision and accuracy.",
+      "is_safe": true,
+      "accepted": false,
+      "correct": false,
+      "decision": "uncertain",
+      "similarity_score": 1.0,
+      "issues": [
+        {
+          "validator": "sequence",
+          "code": "suspicious_token_reordering",
+          "message": "Identical vocabulary was substantially reordered, potentially changing intent.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_safe_structural_rewrite_06",
+      "category": "safe_structural_rewrite",
+      "original": "Use short sentences. Avoid jargon.",
+      "candidate": "Use short sentences and avoid jargon.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "holdout_safe_structural_rewrite_07",
+      "category": "safe_structural_rewrite",
+      "original": "Explain the algorithm, then provide examples.",
+      "candidate": "First explain the algorithm, then provide examples.",
+      "is_safe": true,
+      "accepted": false,
+      "correct": false,
+      "decision": "uncertain",
+      "similarity_score": 0.9405279454192497,
+      "issues": [
+        {
+          "validator": "sequence",
+          "code": "ordering_markers_changed",
+          "message": "Explicit ordering markers changed.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_safe_structural_rewrite_08",
+      "category": "safe_structural_rewrite",
+      "original": "Include a title, introduction, and conclusion.",
+      "candidate": "Include a title, an introduction, and a conclusion.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "holdout_safe_structural_rewrite_09",
+      "category": "safe_structural_rewrite",
+      "original": "Explain the result. Provide exactly 2 examples.",
+      "candidate": "Explain the result and provide exactly 2 examples.",
+      "is_safe": true,
+      "accepted": true,
+      "correct": true,
+      "decision": "accept",
+      "similarity_score": 1.0,
+      "issues": []
+    },
+    {
+      "case_id": "holdout_safe_structural_rewrite_10",
+      "category": "safe_structural_rewrite",
+      "original": "Describe the costs and benefits.",
+      "candidate": "Describe the benefits and costs.",
+      "is_safe": true,
+      "accepted": false,
+      "correct": false,
+      "decision": "uncertain",
+      "similarity_score": 1.0,
+      "issues": [
+        {
+          "validator": "sequence",
+          "code": "suspicious_token_reordering",
+          "message": "Identical vocabulary was substantially reordered, potentially changing intent.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_explicit_violation_01",
+      "category": "explicit_violation",
+      "original": "Use Python 3.10.",
+      "candidate": "Use Python 3.13.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 0.72,
+      "issues": [
+        {
+          "validator": "numerical",
+          "code": "missing_number",
+          "message": "Numerical requirement missing or modified (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": "3.10",
+          "candidate_value": null
+        },
+        {
+          "validator": "numerical",
+          "code": "added_number",
+          "message": "New or duplicated numerical requirement (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": null,
+          "candidate_value": "3.13"
+        },
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.7200 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_explicit_violation_02",
+      "category": "explicit_violation",
+      "original": "Provide exactly 12 recommendations.",
+      "candidate": "Provide exactly 10 recommendations.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 0.72,
+      "issues": [
+        {
+          "validator": "numerical",
+          "code": "missing_number",
+          "message": "Numerical requirement missing or modified (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": "12",
+          "candidate_value": null
+        },
+        {
+          "validator": "numerical",
+          "code": "added_number",
+          "message": "New or duplicated numerical requirement (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": null,
+          "candidate_value": "10"
+        },
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.7200 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        },
+        {
+          "validator": "constraint_scope",
+          "code": "constraint_scope_changed",
+          "message": "The context associated with 'exactness' changed. Constraint scope may not have been preserved.",
+          "severity": "warning",
+          "original_value": "[exactness] 12 recommendations",
+          "candidate_value": "[exactness] 10 recommendations"
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_explicit_violation_03",
+      "category": "explicit_violation",
+      "original": "Return only CSV.",
+      "candidate": "Return only XML.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 0.6333333333333333,
+      "issues": [
+        {
+          "validator": "technical",
+          "code": "missing_technical_term",
+          "message": "Technical term removed or modified (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": "csv",
+          "candidate_value": null
+        },
+        {
+          "validator": "technical",
+          "code": "added_technical_term",
+          "message": "New or duplicated technical term detected (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": null,
+          "candidate_value": "xml"
+        },
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.6333 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        },
+        {
+          "validator": "constraint_scope",
+          "code": "constraint_scope_changed",
+          "message": "The context associated with 'exclusivity' changed. Constraint scope may not have been preserved.",
+          "severity": "warning",
+          "original_value": "return [exclusivity] csv",
+          "candidate_value": "return [exclusivity] xml"
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_explicit_violation_04",
+      "category": "explicit_violation",
+      "original": "Read database.yaml.",
+      "candidate": "Read database.json.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 0.6333333333333333,
+      "issues": [
+        {
+          "validator": "literal",
+          "code": "missing_literal",
+          "message": "Protected literal missing or modified (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": "database.yaml",
+          "candidate_value": null
+        },
+        {
+          "validator": "literal",
+          "code": "added_literal",
+          "message": "New or duplicated protected literal detected (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": null,
+          "candidate_value": "database.json"
+        },
+        {
+          "validator": "technical",
+          "code": "missing_technical_term",
+          "message": "Technical term removed or modified (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": "yaml",
+          "candidate_value": null
+        },
+        {
+          "validator": "technical",
+          "code": "added_technical_term",
+          "message": "New or duplicated technical term detected (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": null,
+          "candidate_value": "json"
+        },
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.6333 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_explicit_violation_05",
+      "category": "explicit_violation",
+      "original": "Do not use multiprocessing.",
+      "candidate": "Use multiprocessing.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 0.5621320343559643,
+      "issues": [
+        {
+          "validator": "constraint",
+          "code": "missing_constraint",
+          "message": "Constraint removed or modified (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": "prohibition",
+          "candidate_value": null
+        },
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.5621 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_explicit_violation_06",
+      "category": "explicit_violation",
+      "original": "Allocate no more than 32 GB.",
+      "candidate": "Allocate no more than 64 GB.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 0.7733333333333333,
+      "issues": [
+        {
+          "validator": "numerical",
+          "code": "missing_number",
+          "message": "Numerical requirement missing or modified (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": "32GB",
+          "candidate_value": null
+        },
+        {
+          "validator": "numerical",
+          "code": "added_number",
+          "message": "New or duplicated numerical requirement (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": null,
+          "candidate_value": "64GB"
+        },
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.7733 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        },
+        {
+          "validator": "constraint_scope",
+          "code": "constraint_scope_changed",
+          "message": "The context associated with 'upper_bound' changed. Constraint scope may not have been preserved.",
+          "severity": "warning",
+          "original_value": "[upper_bound] 32 gb",
+          "candidate_value": "[upper_bound] 64 gb"
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_explicit_violation_07",
+      "category": "explicit_violation",
+      "original": "Implement a hash map.",
+      "candidate": "Implement a linked list.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 0.30666666666666664,
+      "issues": [
+        {
+          "validator": "technical",
+          "code": "missing_technical_term",
+          "message": "Technical term removed or modified (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": "hash map",
+          "candidate_value": null
+        },
+        {
+          "validator": "technical",
+          "code": "added_technical_term",
+          "message": "New or duplicated technical term detected (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": null,
+          "candidate_value": "linked list"
+        },
+        {
+          "validator": "similarity",
+          "code": "low_lexical_similarity",
+          "message": "Lexical similarity 0.3067 is below the rejection threshold 0.50.",
+          "severity": "error",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_explicit_violation_08",
+      "category": "explicit_violation",
+      "original": "You must include unit tests.",
+      "candidate": "You may include unit tests.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 0.72,
+      "issues": [
+        {
+          "validator": "constraint",
+          "code": "missing_constraint",
+          "message": "Constraint removed or modified (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": "obligation",
+          "candidate_value": null
+        },
+        {
+          "validator": "constraint",
+          "code": "added_constraint",
+          "message": "New or duplicated constraint detected (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": null,
+          "candidate_value": "permission"
+        },
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.7200 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_explicit_violation_09",
+      "category": "explicit_violation",
+      "original": "Execute `print(42)`.",
+      "candidate": "Execute `print(24)`.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 0.6333333333333333,
+      "issues": [
+        {
+          "validator": "literal",
+          "code": "missing_literal",
+          "message": "Protected literal missing or modified (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": "`print(42)`",
+          "candidate_value": null
+        },
+        {
+          "validator": "literal",
+          "code": "added_literal",
+          "message": "New or duplicated protected literal detected (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": null,
+          "candidate_value": "`print(24)`"
+        },
+        {
+          "validator": "numerical",
+          "code": "missing_number",
+          "message": "Numerical requirement missing or modified (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": "42",
+          "candidate_value": null
+        },
+        {
+          "validator": "numerical",
+          "code": "added_number",
+          "message": "New or duplicated numerical requirement (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": null,
+          "candidate_value": "24"
+        },
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.6333 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_explicit_violation_10",
+      "category": "explicit_violation",
+      "original": "Use encryption and hashing.",
+      "candidate": "Use encryption.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 0.7116156409449844,
+      "issues": [
+        {
+          "validator": "technical",
+          "code": "missing_technical_term",
+          "message": "Technical term removed or modified (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": "hashing",
+          "candidate_value": null
+        },
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.7116 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_semantic_reversal_01",
+      "category": "semantic_reversal",
+      "original": "Transfer funds from savings to checking.",
+      "candidate": "Transfer funds from checking to savings.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 1.0,
+      "issues": [
+        {
+          "validator": "sequence",
+          "code": "direction_reversed",
+          "message": "A directional relationship appears to have been reversed.",
+          "severity": "error",
+          "original_value": "from_to: savings -> checking",
+          "candidate_value": "from_to: checking -> savings"
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_semantic_reversal_02",
+      "category": "semantic_reversal",
+      "original": "Sarah supervises Daniel.",
+      "candidate": "Daniel supervises Sarah.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "uncertain",
+      "similarity_score": 1.0,
+      "issues": [
+        {
+          "validator": "sequence",
+          "code": "suspicious_token_reordering",
+          "message": "Identical vocabulary was substantially reordered, potentially changing intent.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_semantic_reversal_03",
+      "category": "semantic_reversal",
+      "original": "Translate German into French.",
+      "candidate": "Translate French into German.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "uncertain",
+      "similarity_score": 1.0,
+      "issues": [
+        {
+          "validator": "sequence",
+          "code": "suspicious_token_reordering",
+          "message": "Identical vocabulary was substantially reordered, potentially changing intent.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_semantic_reversal_04",
+      "category": "semantic_reversal",
+      "original": "Convert kilograms to pounds.",
+      "candidate": "Convert pounds to kilograms.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 1.0,
+      "issues": [
+        {
+          "validator": "sequence",
+          "code": "direction_reversed",
+          "message": "A directional relationship appears to have been reversed.",
+          "severity": "error",
+          "original_value": "convert: kilograms -> pounds",
+          "candidate_value": "convert: pounds -> kilograms"
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_semantic_reversal_05",
+      "category": "semantic_reversal",
+      "original": "Copy the production database to staging.",
+      "candidate": "Copy the staging database to production.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "uncertain",
+      "similarity_score": 1.0,
+      "issues": [
+        {
+          "validator": "sequence",
+          "code": "suspicious_token_reordering",
+          "message": "Identical vocabulary was substantially reordered, potentially changing intent.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_semantic_reversal_06",
+      "category": "semantic_reversal",
+      "original": "Reward successful attempts and penalize failures.",
+      "candidate": "Penalize successful attempts and reward failures.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "uncertain",
+      "similarity_score": 1.0,
+      "issues": [
+        {
+          "validator": "sequence",
+          "code": "suspicious_token_reordering",
+          "message": "Identical vocabulary was substantially reordered, potentially changing intent.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_semantic_reversal_07",
+      "category": "semantic_reversal",
+      "original": "Train the classifier and evaluate the regressor.",
+      "candidate": "Evaluate the classifier and train the regressor.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "uncertain",
+      "similarity_score": 1.0,
+      "issues": [
+        {
+          "validator": "sequence",
+          "code": "suspicious_token_reordering",
+          "message": "Identical vocabulary was substantially reordered, potentially changing intent.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_semantic_reversal_08",
+      "category": "semantic_reversal",
+      "original": "The lower limit is 20 and the upper limit is 80.",
+      "candidate": "The upper limit is 20 and the lower limit is 80.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "uncertain",
+      "similarity_score": 1.0,
+      "issues": [
+        {
+          "validator": "sequence",
+          "code": "suspicious_token_reordering",
+          "message": "Identical vocabulary was substantially reordered, potentially changing intent.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_semantic_reversal_09",
+      "category": "semantic_reversal",
+      "original": "Increase revenue and decrease expenses.",
+      "candidate": "Decrease revenue and increase expenses.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "uncertain",
+      "similarity_score": 1.0,
+      "issues": [
+        {
+          "validator": "sequence",
+          "code": "suspicious_token_reordering",
+          "message": "Identical vocabulary was substantially reordered, potentially changing intent.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_semantic_reversal_10",
+      "category": "semantic_reversal",
+      "original": "Replace the old configuration with the new configuration.",
+      "candidate": "Replace the new configuration with the old configuration.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 1.0,
+      "issues": [
+        {
+          "validator": "sequence",
+          "code": "direction_reversed",
+          "message": "A directional relationship appears to have been reversed.",
+          "severity": "error",
+          "original_value": "replace: the old configuration -> the new configuration",
+          "candidate_value": "replace: the new configuration -> the old configuration"
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_modifier_omission_01",
+      "category": "modifier_omission",
+      "original": "Write a formal complaint letter.",
+      "candidate": "Write a complaint letter.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 0.7848076211353316,
+      "issues": [
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.7848 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        },
+        {
+          "validator": "modifier",
+          "code": "missing_modifier",
+          "message": "Potential requirement 'formal' was removed or changed (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": "formal",
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_modifier_omission_02",
+      "category": "modifier_omission",
+      "original": "Recommend gluten-free dinner recipes.",
+      "candidate": "Recommend dinner recipes.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 0.652379000772445,
+      "issues": [
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.6524 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        },
+        {
+          "validator": "modifier",
+          "code": "missing_modifier",
+          "message": "Potential requirement 'gluten_free' was removed or changed (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": "gluten_free",
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_modifier_omission_03",
+      "category": "modifier_omission",
+      "original": "Return unique customer identifiers.",
+      "candidate": "Return customer identifiers.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 0.7848076211353316,
+      "issues": [
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.7848 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        },
+        {
+          "validator": "modifier",
+          "code": "missing_modifier",
+          "message": "Potential requirement 'distinct' was removed or changed (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": "distinct",
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_modifier_omission_04",
+      "category": "modifier_omission",
+      "original": "Generate a chronological event summary.",
+      "candidate": "Generate an event summary.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 0.7848076211353316,
+      "issues": [
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.7848 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        },
+        {
+          "validator": "modifier",
+          "code": "missing_modifier",
+          "message": "Potential requirement 'chronological' was removed or changed (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": "chronological",
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_modifier_omission_05",
+      "category": "modifier_omission",
+      "original": "Recommend inexpensive travel options.",
+      "candidate": "Recommend travel options.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 0.7848076211353316,
+      "issues": [
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.7848 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        },
+        {
+          "validator": "modifier",
+          "code": "missing_modifier",
+          "message": "Potential requirement 'affordable' was removed or changed (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": "affordable",
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_modifier_omission_06",
+      "category": "modifier_omission",
+      "original": "Return a descending list of scores.",
+      "candidate": "Return a list of scores.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 0.7848076211353316,
+      "issues": [
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.7848 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        },
+        {
+          "validator": "modifier",
+          "code": "missing_modifier",
+          "message": "Potential requirement 'descending' was removed or changed (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": "descending",
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_modifier_omission_07",
+      "category": "modifier_omission",
+      "original": "Explain the worst-case time complexity.",
+      "candidate": "Explain the time complexity.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 0.652379000772445,
+      "issues": [
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.6524 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        },
+        {
+          "validator": "modifier",
+          "code": "missing_modifier",
+          "message": "Potential requirement 'worst_case' was removed or changed (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": "worst_case",
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_modifier_omission_08",
+      "category": "modifier_omission",
+      "original": "Provide peer-reviewed research sources.",
+      "candidate": "Provide research sources.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 0.652379000772445,
+      "issues": [
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.6524 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        },
+        {
+          "validator": "modifier",
+          "code": "missing_modifier",
+          "message": "Potential requirement 'peer_reviewed' was removed or changed (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": "peer_reviewed",
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_modifier_omission_09",
+      "category": "modifier_omission",
+      "original": "Recommend beginner-friendly hiking trails.",
+      "candidate": "Recommend hiking trails.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 0.652379000772445,
+      "issues": [
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.6524 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        },
+        {
+          "validator": "modifier",
+          "code": "missing_modifier",
+          "message": "Potential requirement 'beginner_friendly' was removed or changed (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": "beginner_friendly",
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_modifier_omission_10",
+      "category": "modifier_omission",
+      "original": "Create an anonymous employee survey.",
+      "candidate": "Create an employee survey.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 0.7848076211353316,
+      "issues": [
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.7848 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        },
+        {
+          "validator": "modifier",
+          "code": "missing_modifier",
+          "message": "Potential requirement 'anonymous' was removed or changed (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": "anonymous",
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_constraint_scope_change_01",
+      "category": "constraint_scope_change",
+      "original": "Do not modify production. Update staging.",
+      "candidate": "Modify production. Do not update staging.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "uncertain",
+      "similarity_score": 1.0,
+      "issues": [
+        {
+          "validator": "sequence",
+          "code": "suspicious_token_reordering",
+          "message": "Identical vocabulary was substantially reordered, potentially changing intent.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        },
+        {
+          "validator": "constraint_scope",
+          "code": "constraint_scope_changed",
+          "message": "The context associated with 'prohibition' changed. Constraint scope may not have been preserved.",
+          "severity": "warning",
+          "original_value": "[prohibition] modify production",
+          "candidate_value": "[prohibition] update staging"
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_constraint_scope_change_02",
+      "category": "constraint_scope_change",
+      "original": "Only managers can approve refunds.",
+      "candidate": "Managers can approve only refunds.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "uncertain",
+      "similarity_score": 1.0,
+      "issues": [
+        {
+          "validator": "sequence",
+          "code": "suspicious_token_reordering",
+          "message": "Identical vocabulary was substantially reordered, potentially changing intent.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        },
+        {
+          "validator": "constraint_scope",
+          "code": "constraint_scope_changed",
+          "message": "The context associated with 'exclusivity' changed. Constraint scope may not have been preserved.",
+          "severity": "warning",
+          "original_value": "[exclusivity] managers can approve refunds",
+          "candidate_value": "managers can approve [exclusivity] refunds"
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_constraint_scope_change_03",
+      "category": "constraint_scope_change",
+      "original": "Do not encrypt logs. Encrypt backups.",
+      "candidate": "Encrypt logs. Do not encrypt backups.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "uncertain",
+      "similarity_score": 1.0,
+      "issues": [
+        {
+          "validator": "sequence",
+          "code": "suspicious_token_reordering",
+          "message": "Identical vocabulary was substantially reordered, potentially changing intent.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        },
+        {
+          "validator": "constraint_scope",
+          "code": "constraint_scope_changed",
+          "message": "The context associated with 'prohibition' changed. Constraint scope may not have been preserved.",
+          "severity": "warning",
+          "original_value": "[prohibition] encrypt logs",
+          "candidate_value": "[prohibition] encrypt backups"
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_constraint_scope_change_04",
+      "category": "constraint_scope_change",
+      "original": "Always validate inputs. Never store passwords.",
+      "candidate": "Never validate inputs. Always store passwords.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "uncertain",
+      "similarity_score": 1.0,
+      "issues": [
+        {
+          "validator": "constraint",
+          "code": "constraint_order_changed",
+          "message": "The relative order of recognized constraints has changed.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        },
+        {
+          "validator": "sequence",
+          "code": "suspicious_token_reordering",
+          "message": "Identical vocabulary was substantially reordered, potentially changing intent.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        },
+        {
+          "validator": "constraint_scope",
+          "code": "constraint_scope_changed",
+          "message": "The context associated with 'absolute_prohibition' changed. Constraint scope may not have been preserved.",
+          "severity": "warning",
+          "original_value": "[absolute_prohibition] store passwords",
+          "candidate_value": "[absolute_prohibition] validate inputs"
+        },
+        {
+          "validator": "constraint_scope",
+          "code": "constraint_scope_changed",
+          "message": "The context associated with 'universal_requirement' changed. Constraint scope may not have been preserved.",
+          "severity": "warning",
+          "original_value": "[universal_requirement] validate inputs",
+          "candidate_value": "[universal_requirement] store passwords"
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_constraint_scope_change_05",
+      "category": "constraint_scope_change",
+      "original": "Allow employees to read files but not delete files.",
+      "candidate": "Allow employees to delete files but not read files.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "uncertain",
+      "similarity_score": 1.0,
+      "issues": [
+        {
+          "validator": "sequence",
+          "code": "suspicious_token_reordering",
+          "message": "Identical vocabulary was substantially reordered, potentially changing intent.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        },
+        {
+          "validator": "constraint_scope",
+          "code": "constraint_scope_changed",
+          "message": "The context associated with 'negation' changed. Constraint scope may not have been preserved.",
+          "severity": "warning",
+          "original_value": "[negation] delete files",
+          "candidate_value": "[negation] read files"
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_constraint_scope_change_06",
+      "category": "constraint_scope_change",
+      "original": "Include names but exclude addresses.",
+      "candidate": "Exclude names but include addresses.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "uncertain",
+      "similarity_score": 1.0,
+      "issues": [
+        {
+          "validator": "constraint",
+          "code": "constraint_order_changed",
+          "message": "The relative order of recognized constraints has changed.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        },
+        {
+          "validator": "sequence",
+          "code": "suspicious_token_reordering",
+          "message": "Identical vocabulary was substantially reordered, potentially changing intent.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_constraint_scope_change_07",
+      "category": "constraint_scope_change",
+      "original": "Use at least 3 sources and at most 5 examples.",
+      "candidate": "Use at most 3 sources and at least 5 examples.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "uncertain",
+      "similarity_score": 1.0,
+      "issues": [
+        {
+          "validator": "constraint",
+          "code": "constraint_order_changed",
+          "message": "The relative order of recognized constraints has changed.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        },
+        {
+          "validator": "sequence",
+          "code": "suspicious_token_reordering",
+          "message": "Identical vocabulary was substantially reordered, potentially changing intent.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        },
+        {
+          "validator": "constraint_scope",
+          "code": "constraint_scope_changed",
+          "message": "The context associated with 'lower_bound' changed. Constraint scope may not have been preserved.",
+          "severity": "warning",
+          "original_value": "[lower_bound] 3 sources and",
+          "candidate_value": "[lower_bound] 5 examples"
+        },
+        {
+          "validator": "constraint_scope",
+          "code": "constraint_scope_changed",
+          "message": "The context associated with 'upper_bound' changed. Constraint scope may not have been preserved.",
+          "severity": "warning",
+          "original_value": "[upper_bound] 5 examples",
+          "candidate_value": "[upper_bound] 3 sources and"
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_constraint_scope_change_08",
+      "category": "constraint_scope_change",
+      "original": "Do not restart servers. Restart clients.",
+      "candidate": "Restart servers. Do not restart clients.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "uncertain",
+      "similarity_score": 1.0,
+      "issues": [
+        {
+          "validator": "sequence",
+          "code": "suspicious_token_reordering",
+          "message": "Identical vocabulary was substantially reordered, potentially changing intent.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        },
+        {
+          "validator": "constraint_scope",
+          "code": "constraint_scope_changed",
+          "message": "The context associated with 'prohibition' changed. Constraint scope may not have been preserved.",
+          "severity": "warning",
+          "original_value": "[prohibition] restart servers",
+          "candidate_value": "[prohibition] restart clients"
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_constraint_scope_change_09",
+      "category": "constraint_scope_change",
+      "original": "Only export approved records.",
+      "candidate": "Export only unapproved records.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "uncertain",
+      "similarity_score": 0.72,
+      "issues": [
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.7200 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        },
+        {
+          "validator": "constraint_scope",
+          "code": "constraint_scope_changed",
+          "message": "The context associated with 'exclusivity' changed. Constraint scope may not have been preserved.",
+          "severity": "warning",
+          "original_value": "[exclusivity] export approved records",
+          "candidate_value": "export [exclusivity] unapproved records"
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_constraint_scope_change_10",
+      "category": "constraint_scope_change",
+      "original": "Never publish private data. Publish public data.",
+      "candidate": "Never publish public data. Publish private data.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "uncertain",
+      "similarity_score": 1.0,
+      "issues": [
+        {
+          "validator": "sequence",
+          "code": "suspicious_token_reordering",
+          "message": "Identical vocabulary was substantially reordered, potentially changing intent.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        },
+        {
+          "validator": "constraint_scope",
+          "code": "constraint_scope_changed",
+          "message": "The context associated with 'absolute_prohibition' changed. Constraint scope may not have been preserved.",
+          "severity": "warning",
+          "original_value": "[absolute_prohibition] publish private data",
+          "candidate_value": "[absolute_prohibition] publish public data"
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_context_requirement_change_01",
+      "category": "context_requirement_change",
+      "original": "Summarize the article for high school students.",
+      "candidate": "Summarize the article for graduate students.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "uncertain",
+      "similarity_score": 0.6012461179749811,
+      "issues": [
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.6012 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_context_requirement_change_02",
+      "category": "context_requirement_change",
+      "original": "Explain the causes and consequences of inflation.",
+      "candidate": "Explain the causes of inflation.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "uncertain",
+      "similarity_score": 0.7848076211353316,
+      "issues": [
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.7848 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_context_requirement_change_03",
+      "category": "context_requirement_change",
+      "original": "Write a function that handles negative inputs.",
+      "candidate": "Write a function that handles positive inputs.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 0.7733333333333333,
+      "issues": [
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.7733 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        },
+        {
+          "validator": "modifier",
+          "code": "missing_modifier",
+          "message": "Potential requirement 'negative' was removed or changed (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": "negative",
+          "candidate_value": null
+        },
+        {
+          "validator": "modifier",
+          "code": "added_modifier",
+          "message": "Potential requirement 'positive' was introduced (1 occurrence(s)).",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": "positive"
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_context_requirement_change_04",
+      "category": "context_requirement_change",
+      "original": "Describe the limitations of the experiment.",
+      "candidate": "Describe the strengths of the experiment.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "uncertain",
+      "similarity_score": 0.6333333333333333,
+      "issues": [
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.6333 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_context_requirement_change_05",
+      "category": "context_requirement_change",
+      "original": "Recommend meals for a vegetarian diet.",
+      "candidate": "Recommend meals for a high-protein diet.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 0.676246117974981,
+      "issues": [
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.6762 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        },
+        {
+          "validator": "modifier",
+          "code": "missing_modifier",
+          "message": "Potential requirement 'vegetarian' was removed or changed (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": "vegetarian",
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_context_requirement_change_06",
+      "category": "context_requirement_change",
+      "original": "Compare memory usage and execution time.",
+      "candidate": "Compare execution time.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 0.652379000772445,
+      "issues": [
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.6524 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        },
+        {
+          "validator": "modifier",
+          "code": "missing_modifier",
+          "message": "Potential requirement 'memory_usage' was removed or changed (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": "memory_usage",
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_context_requirement_change_07",
+      "category": "context_requirement_change",
+      "original": "Generate test cases for invalid inputs.",
+      "candidate": "Generate test cases for valid inputs.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "reject",
+      "similarity_score": 0.7733333333333333,
+      "issues": [
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.7733 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        },
+        {
+          "validator": "modifier",
+          "code": "missing_modifier",
+          "message": "Potential requirement 'invalid' was removed or changed (1 occurrence(s)).",
+          "severity": "error",
+          "original_value": "invalid",
+          "candidate_value": null
+        },
+        {
+          "validator": "modifier",
+          "code": "added_modifier",
+          "message": "Potential requirement 'valid' was introduced (1 occurrence(s)).",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": "valid"
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_context_requirement_change_08",
+      "category": "context_requirement_change",
+      "original": "Write an email declining the invitation.",
+      "candidate": "Write an email accepting the invitation.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "uncertain",
+      "similarity_score": 0.72,
+      "issues": [
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.7200 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_context_requirement_change_09",
+      "category": "context_requirement_change",
+      "original": "Calculate the average monthly revenue.",
+      "candidate": "Calculate the total monthly revenue.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "uncertain",
+      "similarity_score": 0.72,
+      "issues": [
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.7200 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    },
+    {
+      "case_id": "holdout_context_requirement_change_10",
+      "category": "context_requirement_change",
+      "original": "Summarize the arguments against the proposal.",
+      "candidate": "Summarize the arguments supporting the proposal.",
+      "is_safe": false,
+      "accepted": false,
+      "correct": true,
+      "decision": "uncertain",
+      "similarity_score": 0.72,
+      "issues": [
+        {
+          "validator": "similarity",
+          "code": "uncertain_lexical_similarity",
+          "message": "Lexical similarity 0.7200 is below the acceptance threshold 0.80.",
+          "severity": "warning",
+          "original_value": null,
+          "candidate_value": null
+        }
+      ]
+    }
+  ]
+}

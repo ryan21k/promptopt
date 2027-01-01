@@ -5,6 +5,7 @@ from collections import Counter
 from time import perf_counter
 from typing import ClassVar
 
+from promptopt.rules import remove_filler_phrases
 from promptopt.schemas import (
     ValidationIssue,
     ValidationResult,
@@ -119,7 +120,7 @@ class ConstraintValidator(BaseValidator):
         prompt: str,
     ) -> list[str]:
         """Extract normalized constraint categories."""
-        normalized_prompt = prompt.replace("’", "'")
+        normalized_prompt = remove_filler_phrases(prompt.strip()).replace("’", "'")
 
         constraints = []
 

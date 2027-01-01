@@ -1,5 +1,6 @@
 """Benchmark validation accuracy, latency, and scalability."""
 
+import argparse
 import json
 import platform
 from collections import Counter
@@ -369,7 +370,18 @@ def print_report(report):
 
 
 def main():
-    """Run the complete validation benchmark."""
+    """Run the enhanced development benchmark without overwriting history."""
+    parser = argparse.ArgumentParser(description="Evaluate enhanced validation.")
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=RESULTS_DIR / "validation_enhanced.json",
+        help="New result file; existing files are never overwritten.",
+    )
+    args = parser.parse_args()
+    output_path = args.output
+    if output_path.exists():
+        parser.error(f"Result file already exists: {output_path}")
 
     dataset = build_dataset()
     validator = CompositeValidator()
@@ -382,6 +394,7 @@ def main():
     report = {
         "benchmark_version": "1.0",
         "dataset_version": "1.0",
+        "run_name": "enhanced",
         "timestamp": datetime.now(UTC).isoformat(),
         "environment": {
             "python": platform.python_version(),
@@ -415,21 +428,9 @@ def main():
 
     print_report(report)
 
-    RESULTS_DIR.mkdir(
-        parents=True,
-        exist_ok=True,
-    )
-
-    output_path = RESULTS_DIR / "validation_baseline.json"
-
-    output_path.write_text(
-        json.dumps(
-            report,
-            indent=2,
-            ensure_ascii=False,
-        ),
-        encoding="utf-8",
-    )
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with output_path.open("x", encoding="utf-8") as file:
+        json.dump(report, file, indent=2, ensure_ascii=False)
 
     print(f"\nResults saved to: {output_path}")
 

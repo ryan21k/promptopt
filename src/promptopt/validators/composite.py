@@ -12,7 +12,10 @@ from promptopt.schemas import (
 from promptopt.validators.base import BaseValidator
 from promptopt.validators.constraints import ConstraintValidator
 from promptopt.validators.literals import LiteralValidator
+from promptopt.validators.modifiers import ModifierValidator
 from promptopt.validators.numerical import NumericalValidator
+from promptopt.validators.scope import ConstraintScopeValidator
+from promptopt.validators.sequence import SequenceValidator
 from promptopt.validators.similarity import SimilarityValidator
 from promptopt.validators.technical import TechnicalValidator
 
@@ -31,6 +34,9 @@ class CompositeValidator(BaseValidator):
                 ConstraintValidator(),
                 TechnicalValidator(),
                 SimilarityValidator(),
+                SequenceValidator(),
+                ModifierValidator(),
+                ConstraintScopeValidator(),
             ]
 
         self._validators = tuple(validators)
