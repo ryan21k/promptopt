@@ -1772,6 +1772,9 @@ def test_composite_default_validators():
         "constraint",
         "technical",
         "similarity",
+        "sequence",
+        "modifier",
+        "constraint_scope",
     ]
 
 
@@ -1936,6 +1939,9 @@ def test_composite_runs_all_validators():
         "constraint",
         "technical",
         "similarity",
+        "sequence",
+        "modifier",
+        "constraint_scope",
     ]
 
 
@@ -2082,7 +2088,7 @@ def test_composite_metadata():
     )
 
     assert result.latency_ms >= 0.0
-    assert len(result.validators_run) == 5
+    assert len(result.validators_run) == 8
 
 
 def test_composite_result_isolation():

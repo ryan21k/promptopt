@@ -6,6 +6,7 @@ from math import sqrt
 from time import perf_counter
 from typing import ClassVar
 
+from promptopt.rules import remove_filler_phrases
 from promptopt.schemas import (
     ValidationIssue,
     ValidationResult,
@@ -150,9 +151,13 @@ class SimilarityValidator(BaseValidator):
         candidate_prompt: str,
     ) -> float:
         """Calculate the combined lexical similarity score."""
-        normalized_original = self.normalizer.normalize(original_prompt)
+        normalized_original = self.normalizer.normalize(
+            remove_filler_phrases(original_prompt.strip())
+        )
 
-        normalized_candidate = self.normalizer.normalize(candidate_prompt)
+        normalized_candidate = self.normalizer.normalize(
+            remove_filler_phrases(candidate_prompt.strip())
+        )
 
         original = self.tokenize(normalized_original)
         candidate = self.tokenize(normalized_candidate)

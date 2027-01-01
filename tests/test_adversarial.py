@@ -147,10 +147,7 @@ def test_semantic_adversarial_rewrite(original, candidate):
     validator = CompositeValidator()
     result = validator.validate(original, candidate)
 
-    if result.is_valid:
-        pytest.xfail(
-            "Known limitation: lexical validation accepted a meaning-changing rewrite."
-        )
+    assert not result.is_valid
 
     assert result.decision in {
         ValidationDecision.REJECT,

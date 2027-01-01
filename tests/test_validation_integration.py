@@ -28,6 +28,9 @@ EXPECTED_VALIDATORS = [
     "constraint",
     "technical",
     "similarity",
+    "sequence",
+    "modifier",
+    "constraint_scope",
 ]
 
 

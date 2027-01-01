@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from time import perf_counter
 from typing import ClassVar
 
+from promptopt.rules import remove_filler_phrases
 from promptopt.schemas import (
     ValidationIssue,
     ValidationResult,
@@ -167,7 +168,9 @@ class ConstraintScopeValidator(BaseValidator):
 
         # Split before normalization so newlines are retained
         # as potential clause boundaries.
-        for raw_clause in self._CLAUSE_PATTERN.split(text):
+        for raw_clause in self._CLAUSE_PATTERN.split(
+            remove_filler_phrases(text.strip())
+        ):
             clause = self.normalizer.normalize(raw_clause)
 
             if not clause:

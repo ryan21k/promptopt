@@ -126,9 +126,16 @@ def main():
 
     parser.add_argument(
         "--run",
-        choices=["baseline", "enhanced"],
-        default="baseline",
-        help="Identify the validator configuration.",
+        choices=["enhanced"],
+        default="enhanced",
+        help="Evaluate the current enhanced configuration; baseline is historical.",
+    )
+
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=RESULTS_DIR / "validation_holdout_enhanced.json",
+        help="New result file; existing files are never overwritten.",
     )
 
     parser.add_argument(
@@ -151,7 +158,7 @@ def main():
     if args.verify_only:
         return
 
-    output_path = RESULTS_DIR / f"validation_holdout_{args.run}.json"
+    output_path = args.output
 
     if output_path.exists():
         raise FileExistsError(
@@ -186,10 +193,7 @@ def main():
         "cases": rows,
     }
 
-    RESULTS_DIR.mkdir(
-        parents=True,
-        exist_ok=True,
-    )
+    output_path.parent.mkdir(parents=True, exist_ok=True)
 
     with output_path.open("x", encoding="utf-8") as file:
         json.dump(
