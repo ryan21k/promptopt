@@ -178,3 +178,17 @@ class RoutingDecision(BaseModel):
         """Return whether LLM optimization is recommended."""
 
         return self.action == RoutingAction.TRY_LLM
+
+
+class TokenPricing(BaseModel):
+    """Estimated provider pricing per million tokens."""
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+        allow_inf_nan=False,
+    )
+
+    input_cost_per_million: float = Field(ge=0.0)
+
+    output_cost_per_million: float = Field(ge=0.0)
