@@ -10,6 +10,12 @@ from pydantic import (
     model_validator,
 )
 
+from promptopt.schemas import (
+    OptimizationResult,
+    TokenMetrics,
+    ValidationResult,
+)
+
 
 class PromptComplexity(str, Enum):
     """Estimated complexity of a user prompt."""
@@ -194,3 +200,164 @@ class TokenPricing(BaseModel):
     input_cost_per_million: float = Field(ge=0.0)
 
     output_cost_per_million: float = Field(ge=0.0)
+
+
+class SelectionReason(str, Enum):
+    """Reason for selecting the final optimization result."""
+
+    LOCAL_ROUTE = "local_route"
+    LLM_SELECTED = "llm_selected"
+    LLM_NOT_OPTIMIZED = "llm_not_optimized"
+    LLM_USAGE_UNKNOWN = "llm_usage_unknown"
+    LLM_NO_NET_BENEFIT = "llm_no_net_benefit"
+    LLM_REVALIDATION_FAILED = "llm_revalidation_failed"
+    LLM_TOKEN_BUDGET_EXCEEDED = "llm_token_budget_exceeded"
+    LLM_COST_BUDGET_EXCEEDED = "llm_cost_budget_exceeded"
+    LLM_COST_UNKNOWN = "llm_cost_unknown"
+    LLM_ERROR = "llm_error"
+
+
+class AdaptiveOptimizationResult(BaseModel):
+    """Complete result of an adaptive optimization workflow."""
+
+    model_config = ConfigDict(
+        extra="forbid",
+        frozen=True,
+    )
+
+    local_result: OptimizationResult
+
+    analysis: PromptAnalysis
+
+    routing_decision: RoutingDecision
+
+    selection_reason: SelectionReason
+
+    expected_uses: int = Field(ge=1)
+
+    llm_attempted: bool = False
+
+    llm_result: OptimizationResult | None = None
+
+    final_validation: ValidationResult | None = None
+
+    llm_error_type: str | None = None
+
+    latency_ms: float = Field(ge=0.0)
+
+    @model_validator(mode="after")
+    def validate_selection(
+        self,
+    ) -> "AdaptiveOptimizationResult":
+        """Ensure the selected result is internally consistent."""
+
+        if self.llm_result is not None and not self.llm_attempted:
+            raise ValueError("LLM result requires an LLM attempt.")
+
+        if self.selection_reason == SelectionReason.LLM_SELECTED and (
+            not self.llm_attempted
+            or self.llm_result is None
+            or not self.llm_result.was_optimized
+            or self.final_validation is None
+            or not self.final_validation.is_valid
+        ):
+            raise ValueError("Selected LLM result must be validated.")
+
+        return self
+
+    @property
+    def selected_strategy(self) -> str:
+        """Return the strategy selected for the final prompt."""
+
+        if self.selection_reason == SelectionReason.LLM_SELECTED:
+            return "llm"
+
+        return "deterministic"
+
+    @property
+    def selected_result(self) -> OptimizationResult:
+        """Return the selected underlying optimization result."""
+
+        if self.selected_strategy == "llm" and self.llm_result is not None:
+            return self.llm_result
+
+        return self.local_result
+
+    @property
+    def original_prompt(self) -> str:
+        """Return the original user prompt."""
+
+        return self.local_result.original_prompt
+
+    @property
+    def optimized_prompt(self) -> str:
+        """Return the final selected prompt."""
+
+        return self.selected_result.optimized_prompt
+
+    @property
+    def metrics(self) -> TokenMetrics:
+        """Measure savings relative to the original user prompt."""
+
+        return TokenMetrics(
+            original_tokens=(self.local_result.metrics.original_tokens),
+            optimized_tokens=(self.selected_result.metrics.optimized_tokens),
+        )
+
+    @property
+    def was_optimized(self) -> bool:
+        """Return whether the final prompt saves tokens."""
+
+        return self.metrics.tokens_saved > 0
+
+    @property
+    def optimization_overhead_tokens(self) -> int | None:
+        """Return observed LLM optimization token consumption."""
+
+        if not self.llm_attempted:
+            return 0
+
+        if self.llm_result is None or self.llm_result.llm_usage is None:
+            return None
+
+        return self.llm_result.llm_usage.total_tokens
+
+    @property
+    def optimization_cost_usd(self) -> float | None:
+        """Return reported optimization API cost."""
+
+        if not self.llm_attempted:
+            return 0.0
+
+        if self.llm_result is None or self.llm_result.llm_usage is None:
+            return None
+
+        return self.llm_result.llm_usage.cost_usd
+
+    @property
+    def gross_tokens_saved(self) -> int:
+        """Return gross savings per downstream use."""
+
+        return self.metrics.tokens_saved
+
+    @property
+    def net_tokens_saved(self) -> int | None:
+        """Return net token savings for a single downstream use."""
+
+        overhead = self.optimization_overhead_tokens
+
+        if overhead is None:
+            return None
+
+        return self.gross_tokens_saved - overhead
+
+    @property
+    def projected_net_tokens_saved(self) -> int | None:
+        """Project net savings across expected downstream uses."""
+
+        overhead = self.optimization_overhead_tokens
+
+        if overhead is None:
+            return None
+
+        return self.gross_tokens_saved * self.expected_uses - overhead
