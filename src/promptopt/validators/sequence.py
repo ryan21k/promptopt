@@ -32,6 +32,8 @@ class SequenceValidator(BaseValidator):
         r"\s+with\s+([^.!?;]+)"
     )
 
+    _ALGORITHM_NAME_PATTERN = re.compile(r"\b(?:breadth|depth)[ -]first\s+search\b")
+
     _ORDER_PATTERN = re.compile(
         r"\b(first|then|before|after|"
         r"followed by|subsequently|finally)\b"
@@ -206,8 +208,14 @@ class SequenceValidator(BaseValidator):
         normalized_original = self.normalizer.normalize(original_prompt)
         normalized_candidate = self.normalizer.normalize(candidate_prompt)
 
-        original_markers = self._ORDER_PATTERN.findall(normalized_original)
-        candidate_markers = self._ORDER_PATTERN.findall(normalized_candidate)
+        # Algorithm names are not ordering instructions; exclude them only
+        # from marker extraction, not from full token comparison.
+        original_markers = self._ORDER_PATTERN.findall(
+            self._ALGORITHM_NAME_PATTERN.sub(" ", normalized_original)
+        )
+        candidate_markers = self._ORDER_PATTERN.findall(
+            self._ALGORITHM_NAME_PATTERN.sub(" ", normalized_candidate)
+        )
 
         same_vocabulary = Counter(original_tokens) == Counter(candidate_tokens)
 

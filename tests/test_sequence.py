@@ -324,3 +324,43 @@ def test_minor_ordered_prompt_rewrites(
     result = validator.validate(original, candidate)
 
     assert result.decision == ValidationDecision.ACCEPT
+
+
+@pytest.mark.parametrize(
+    ("original", "candidate"),
+    [
+        (
+            "Could you please implement breadth-first search.",
+            "Implement breadth-first search.",
+        ),
+        (
+            "Could you please implement depth-first search.",
+            "Implement depth-first search.",
+        ),
+        (
+            "Could you please implement breadth-first search.",
+            "Implement BFS.",
+        ),
+        (
+            "Could you please implement depth-first search.",
+            "Implement DFS.",
+        ),
+    ],
+)
+def test_algorithm_names_are_not_ordering_instructions(
+    validator,
+    original,
+    candidate,
+):
+    result = validator.validate(original, candidate)
+
+    assert result.decision == ValidationDecision.ACCEPT
+
+
+def test_explicit_order_with_algorithm_names(validator):
+    result = validator.validate(
+        "First implement BFS, then implement DFS.",
+        "First implement DFS, then implement BFS.",
+    )
+
+    assert result.decision != ValidationDecision.ACCEPT

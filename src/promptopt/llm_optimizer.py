@@ -9,6 +9,7 @@ from promptopt.prompts import OPTIMIZATION_SYSTEM_PROMPT
 from promptopt.providers import BaseLLMProvider, ProviderError
 from promptopt.schemas import (
     LLMOptimizationOutput,
+    LLMRequestLimits,
     LLMResponse,
     OptimizationResult,
     ValidationResult,
@@ -26,6 +27,7 @@ class LLMOptimizer(BaseOptimizer):
         tokenizer: BaseTokenizer | None = None,
         system_prompt: str = OPTIMIZATION_SYSTEM_PROMPT,
         validator: BaseValidator | None = None,
+        request_limits: LLMRequestLimits | None = None,
     ) -> None:
         super().__init__(
             tokenizer=tokenizer,
@@ -34,6 +36,7 @@ class LLMOptimizer(BaseOptimizer):
 
         self.provider = provider
         self.system_prompt = system_prompt
+        self.request_limits = request_limits
 
     def _fallback(
         self,
@@ -85,10 +88,17 @@ class LLMOptimizer(BaseOptimizer):
 
         # Generate an optimization candidate.
         try:
-            response = self.provider.generate(
-                system_prompt=self.system_prompt,
-                user_prompt=prompt,
-            )
+            if self.request_limits is None:
+                response = self.provider.generate(
+                    system_prompt=self.system_prompt,
+                    user_prompt=prompt,
+                )
+            else:
+                response = self.provider.generate_with_limits(
+                    system_prompt=self.system_prompt,
+                    user_prompt=prompt,
+                    limits=self.request_limits,
+                )
 
         except ProviderError as error:
             return self._fallback(
