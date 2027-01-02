@@ -33,6 +33,8 @@ class RoutingReason(str, Enum):
     PROVIDER_UNAVAILABLE = "provider_unavailable"
     PROMPT_TOO_SHORT = "prompt_too_short"
     SENSITIVE_STRUCTURE = "sensitive_structure"
+    ESTIMATE_UNAVAILABLE = "estimate_unavailable"
+    ESTIMATE_MISMATCH = "estimate_mismatch"
     NO_EXPECTED_BENEFIT = "no_expected_benefit"
     TOKEN_BUDGET_EXCEEDED = "token_budget_exceeded"
     COST_BUDGET_EXCEEDED = "cost_budget_exceeded"
