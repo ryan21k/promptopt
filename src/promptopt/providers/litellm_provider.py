@@ -10,7 +10,7 @@ from promptopt.providers.base import (
     ProviderResponseError,
     ProviderTimeoutError,
 )
-from promptopt.schemas import LLMResponse, LLMUsage
+from promptopt.schemas import LLMRequestLimits, LLMResponse, LLMUsage
 
 
 class LiteLLMProvider(BaseLLMProvider):
@@ -31,7 +31,7 @@ class LiteLLMProvider(BaseLLMProvider):
         if max_tokens <= 0:
             raise ValueError("max_tokens must be positive.")
 
-        if timeout <= 0:
+        if not isfinite(timeout) or timeout <= 0:
             raise ValueError("timeout must be positive.")
 
         self._model = model
@@ -54,10 +54,16 @@ class LiteLLMProvider(BaseLLMProvider):
         """Return the configured model identifier."""
         return self._model
 
+    @property
+    def supports_request_limits(self) -> bool:
+        """Support bounded per-call settings without mutating defaults."""
+        return True
+
     def _build_request(
         self,
         system_prompt: str,
         user_prompt: str,
+        limits: LLMRequestLimits | None = None,
     ) -> dict:
         """Construct the LiteLLM completion request."""
 
@@ -77,6 +83,12 @@ class LiteLLMProvider(BaseLLMProvider):
             "timeout": self._timeout,
             "num_retries": 0,
         }
+
+        if limits is not None:
+            if limits.max_output_tokens is not None:
+                request["max_tokens"] = min(self._max_tokens, limits.max_output_tokens)
+            if limits.timeout_seconds is not None:
+                request["timeout"] = min(self._timeout, limits.timeout_seconds)
 
         if self._temperature is not None:
             request["temperature"] = self._temperature
@@ -156,7 +168,21 @@ class LiteLLMProvider(BaseLLMProvider):
         user_prompt: str,
     ) -> LLMResponse:
         """Generate a response using the configured LLM."""
+        return self._generate(system_prompt, user_prompt)
 
+    def generate_with_limits(
+        self, system_prompt: str, user_prompt: str, limits: LLMRequestLimits
+    ) -> LLMResponse:
+        """Apply per-call caps in addition to the provider defaults."""
+        return self._generate(system_prompt, user_prompt, limits)
+
+    def _generate(
+        self,
+        system_prompt: str,
+        user_prompt: str,
+        limits: LLMRequestLimits | None = None,
+    ) -> LLMResponse:
+        """Execute a single provider request."""
         try:
             import litellm
 
@@ -168,6 +194,7 @@ class LiteLLMProvider(BaseLLMProvider):
         request = self._build_request(
             system_prompt=system_prompt,
             user_prompt=user_prompt,
+            limits=limits,
         )
 
         try:

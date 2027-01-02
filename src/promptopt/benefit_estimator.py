@@ -85,6 +85,8 @@ class OptimizationBenefitEstimator:
             estimated_overhead_tokens=(estimated_overhead_tokens),
             expected_uses=self.config.expected_uses,
             estimated_cost_usd=estimated_cost_usd,
+            estimated_input_tokens=estimated_input_tokens,
+            estimated_output_tokens=estimated_output_tokens,
         )
 
     def _estimate_cost(

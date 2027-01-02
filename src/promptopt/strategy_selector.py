@@ -40,6 +40,7 @@ class StrategySelector:
         estimate: OptimizationEstimate | None = None,
         *,
         provider_available: bool = False,
+        provider_supports_limits: bool = False,
     ) -> RoutingDecision:
         """Determine whether LLM optimization is worthwhile."""
 
@@ -56,6 +57,9 @@ class StrategySelector:
                 RoutingReason.PROVIDER_UNAVAILABLE,
                 estimate,
             )
+
+        if self.config.request_limits is not None and not provider_supports_limits:
+            return self._keep_local(RoutingReason.REQUEST_LIMIT_UNSUPPORTED, estimate)
 
         # Gate 3: Minimum prompt length.
         if analysis.token_count < self.config.min_llm_prompt_tokens:
@@ -98,6 +102,13 @@ class StrategySelector:
                 RoutingReason.TOKEN_BUDGET_EXCEEDED,
                 estimate,
             )
+
+        output_budget = self.config.max_llm_output_tokens
+        if output_budget is not None and (
+            estimate.estimated_output_tokens is None
+            or estimate.estimated_output_tokens > output_budget
+        ):
+            return self._keep_local(RoutingReason.OUTPUT_BUDGET_EXCEEDED, estimate)
 
         # Gate 8: Estimated monetary budget.
         cost_budget = self.config.max_estimated_cost_usd

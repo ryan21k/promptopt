@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 
-from promptopt.schemas import LLMResponse
+from promptopt.schemas import LLMRequestLimits, LLMResponse
 
 
 class ProviderError(Exception):
@@ -23,6 +23,10 @@ class ProviderResponseError(ProviderError):
     """Raised when a provider returns an invalid response."""
 
 
+class ProviderLimitUnsupportedError(ProviderError):
+    """Raised before a request if the provider cannot honor request controls."""
+
+
 class BaseLLMProvider(ABC):
     """Abstract interface for LLM providers."""
 
@@ -37,6 +41,17 @@ class BaseLLMProvider(ABC):
     def model_name(self) -> str:
         """Return the configured model name."""
         raise NotImplementedError
+
+    @property
+    def supports_request_limits(self) -> bool:
+        """Whether this provider implements per-request output and timeout controls."""
+        return False
+
+    def generate_with_limits(
+        self, system_prompt: str, user_prompt: str, limits: LLMRequestLimits
+    ) -> LLMResponse:
+        """Fail closed rather than silently ignore requested controls."""
+        raise ProviderLimitUnsupportedError("Provider does not support request limits.")
 
     @abstractmethod
     def generate(self, system_prompt: str, user_prompt: str) -> LLMResponse:

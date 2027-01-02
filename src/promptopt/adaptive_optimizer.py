@@ -5,6 +5,8 @@ from time import perf_counter
 from promptopt.adaptive_schemas import (
     AdaptiveConfig,
     AdaptiveOptimizationResult,
+    RoutingAction,
+    RoutingDecision,
     RoutingReason,
     SelectionReason,
     TokenPricing,
@@ -84,23 +86,38 @@ class AdaptiveOptimizer:
 
         baseline_prompt = local_result.optimized_prompt
 
-        # Step 2: Analyze the local baseline.
-        analysis = self.analyzer.analyze(baseline_prompt)
-
-        # Step 3: Evaluate initial routing conditions.
-        decision = self.selector.select(
-            analysis,
-            provider_available=self.provider is not None,
-        )
-
-        # Step 4: Estimate benefit only when necessary.
-        if decision.reason == RoutingReason.ESTIMATE_UNAVAILABLE:
-            estimate = self.estimator.estimate(baseline_prompt)
-
-            decision = self.selector.select(
-                analysis,
-                estimate,
-                provider_available=self.provider is not None,
+        # Preflight failures must never trigger a provider request.
+        analysis = None
+        routing_error_type = None
+        request_limits = self.config.request_limits
+        try:
+            analysis = self.analyzer.analyze(baseline_prompt)
+            if not baseline_prompt.strip():
+                decision = RoutingDecision(
+                    action=RoutingAction.KEEP_LOCAL,
+                    reason=RoutingReason.EMPTY_PROMPT,
+                )
+            else:
+                capabilities = {
+                    "provider_available": self.provider is not None,
+                    "provider_supports_limits": (
+                        self.provider is not None
+                        and self.provider.supports_request_limits
+                    ),
+                }
+                decision = self.selector.select(analysis, **capabilities)
+                if decision.reason == RoutingReason.ESTIMATE_UNAVAILABLE:
+                    estimate = self.estimator.estimate(baseline_prompt)
+                    decision = self.selector.select(analysis, estimate, **capabilities)
+        except Exception as error:  # noqa: BLE001
+            routing_error_type = type(error).__name__
+            decision = RoutingDecision(
+                action=RoutingAction.KEEP_LOCAL,
+                reason=(
+                    RoutingReason.ANALYSIS_FAILED
+                    if analysis is None
+                    else RoutingReason.ESTIMATION_FAILED
+                ),
             )
 
         selection_reason = SelectionReason.LOCAL_ROUTE
@@ -119,6 +136,7 @@ class AdaptiveOptimizer:
                     provider=self.provider,
                     tokenizer=self.tokenizer,
                     validator=self.validator,
+                    request_limits=request_limits,
                 )
 
                 llm_result = llm_optimizer.optimize(baseline_prompt)
@@ -147,6 +165,8 @@ class AdaptiveOptimizer:
             llm_result=llm_result,
             final_validation=final_validation,
             llm_error_type=llm_error_type,
+            routing_error_type=routing_error_type,
+            policy=self.config,
             latency_ms=round(
                 (perf_counter() - start_time) * 1000,
                 4,
@@ -164,35 +184,41 @@ class AdaptiveOptimizer:
     ]:
         """Evaluate whether the LLM result should replace the baseline."""
 
-        if not llm_result.was_optimized or llm_result.validation_passed is not True:
-            return SelectionReason.LLM_NOT_OPTIMIZED, None
-
+        # Known budget violations take precedence, including rejected candidates.
         usage = llm_result.llm_usage
-
-        if usage is None or usage.total_tokens is None:
-            return SelectionReason.LLM_USAGE_UNKNOWN, None
-
-        actual_overhead = usage.total_tokens
-
+        actual_overhead = usage.total_tokens if usage is not None else None
         token_budget = self.config.max_estimated_overhead_tokens
+        if (
+            token_budget is not None
+            and actual_overhead is not None
+            and actual_overhead > token_budget
+        ):
+            return SelectionReason.LLM_TOKEN_BUDGET_EXCEEDED, None
 
-        if token_budget is not None and actual_overhead > token_budget:
-            return (
-                SelectionReason.LLM_TOKEN_BUDGET_EXCEEDED,
-                None,
-            )
+        output_budget = self.config.max_llm_output_tokens
+        if (
+            output_budget is not None
+            and usage is not None
+            and usage.output_tokens is not None
+            and usage.output_tokens > output_budget
+        ):
+            return SelectionReason.LLM_OUTPUT_BUDGET_EXCEEDED, None
 
         cost_budget = self.config.max_estimated_cost_usd
+        if (
+            cost_budget is not None
+            and usage is not None
+            and usage.cost_usd is not None
+            and usage.cost_usd > cost_budget
+        ):
+            return SelectionReason.LLM_COST_BUDGET_EXCEEDED, None
 
-        if cost_budget is not None:
-            if usage.cost_usd is None:
-                return SelectionReason.LLM_COST_UNKNOWN, None
-
-            if usage.cost_usd > cost_budget:
-                return (
-                    SelectionReason.LLM_COST_BUDGET_EXCEEDED,
-                    None,
-                )
+        if not llm_result.was_optimized or llm_result.validation_passed is not True:
+            return SelectionReason.LLM_NOT_OPTIMIZED, None
+        if usage is None or actual_overhead is None:
+            return SelectionReason.LLM_USAGE_UNKNOWN, None
+        if cost_budget is not None and usage.cost_usd is None:
+            return SelectionReason.LLM_COST_UNKNOWN, None
 
         incremental_savings = (
             local_result.metrics.optimized_tokens - llm_result.metrics.optimized_tokens

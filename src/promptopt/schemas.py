@@ -28,8 +28,18 @@ class TokenMetrics(BaseModel):
         return round(self.original_tokens / self.optimized_tokens, 4)
 
 
+class LLMRequestLimits(BaseModel):
+    """Optional per-request controls; providers must explicitly support them."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True, allow_inf_nan=False)
+    max_output_tokens: int | None = Field(default=None, gt=0, strict=True)
+    timeout_seconds: float | None = Field(default=None, gt=0)
+
+
 class LLMUsage(BaseModel):
     """Token usage and cost of an LLM optimization request."""
+
+    model_config = ConfigDict(allow_inf_nan=False)
 
     input_tokens: int | None = Field(default=None, ge=0)
     output_tokens: int | None = Field(default=None, ge=0)
